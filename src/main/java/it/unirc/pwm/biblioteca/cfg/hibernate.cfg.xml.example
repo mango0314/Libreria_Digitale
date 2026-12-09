@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC 
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN" 
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+	<session-factory>
+		<!-- Driver e connessione MySQL 8.4 -->
+		<property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+		<property name="hibernate.connection.url">jdbc:mysql://localhost:la_porta/il_tuo_db?allowPublicKeyRetrieval=true</property>
+		<property name="hibernate.connection.username">il_tuo_username</property>
+		<property name="hibernate.connection.password">la_tua_password</property>
+
+	
+		<!-- Strategia DDL e log SQL -->
+		<property name="hibernate.hbm2ddl.auto">none</property>
+		<property name="hibernate.show_sql">true</property>
+
+		<!-- Mapping delle entità -->
+		<mapping
+			resource="it/unirc/pwm/biblioteca/pojo/libro/Libro.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/biblioteca/pojo/recensione/Recensione.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/biblioteca/pojo/autore/Autore.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/biblioteca/pojo/categoria/Categoria.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/biblioteca/pojo/prestito/Prestito.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/biblioteca/pojo/utente/Utente.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/biblioteca/pojo/editore/Editore.hbm.xml" />
+		<mapping
+			resource="it/unirc/pwm/biblioteca/pojo/lingua/Lingua.hbm.xml" />
+	</session-factory>
+</hibernate-configuration>
