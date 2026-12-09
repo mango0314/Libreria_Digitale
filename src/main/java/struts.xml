@@ -319,7 +319,18 @@
 			</result>
 		</action>
 
+		<action name="EliminaRecensione"
+			class="it.unirc.pwm.biblioteca.action.privato.segretario.EliminaRecensione">
+			<result name="success" type="redirectAction">
+				<param name="actionName">GestioneLibri</param>
+				<param name="namespace">/privato/segretario</param>
+			</result>
+			<result name="error" type="redirectAction">
+				<param name="actionName">GestioneLibri</param>
+				<param name="namespace">/privato/segretario</param>
+			</result>
 
+		</action>
 
 
 	</package>

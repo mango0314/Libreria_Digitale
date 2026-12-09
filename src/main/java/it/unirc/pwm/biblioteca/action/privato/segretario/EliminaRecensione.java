@@ -8,6 +8,7 @@ import it.unirc.pwm.biblioteca.pojo.recensione.Recensione;
 import it.unirc.pwm.biblioteca.pojo.recensione.RecensioneDAO;
 import it.unirc.pwm.biblioteca.pojo.recensione.RecensioneDAOFactory;
 import it.unirc.pwm.biblioteca.pojo.utente.Utente;
+import it.unirc.pwm.biblioteca.pojo.utente.UtenteDAOFactory;
 import it.unirc.pwm.biblioteca.util.UserAware;
 
 public class EliminaRecensione extends ActionSupport implements UserAware {
@@ -22,6 +23,8 @@ public class EliminaRecensione extends ActionSupport implements UserAware {
 
     @Override
     public String execute() {
+    	
+    	 LOGGER.info("EliminaRecensione avviata. idRecensione={}", idRecensione);
         try {
             if (idRecensione == null) {
                 addActionError("Recensione non valida.");
@@ -30,20 +33,18 @@ public class EliminaRecensione extends ActionSupport implements UserAware {
 
             RecensioneDAO recensioneDAO = RecensioneDAOFactory.getDAO();
             Recensione recensione = recensioneDAO.getRecensioneById(idRecensione);
+            
+            LOGGER.info("Recensione trovata: {}", recensione != null);
 
             if (recensione == null) {
                 addActionError("Recensione non trovata.");
                 return ERROR;
             }
 
-            if (recensione.getUtente() == null
-                    || utente == null
-                    || !recensione.getUtente().getId().equals(utente.getId())) {
-                addActionError("Non puoi eliminare questa recensione.");
-                return ERROR;
-            }
 
             recensioneDAO.eliminaRecensione(recensione);
+            
+            LOGGER.info("Recensione {} eliminata", idRecensione);
 
             addActionMessage("Recensione eliminata correttamente.");
             return SUCCESS;
@@ -67,4 +68,6 @@ public class EliminaRecensione extends ActionSupport implements UserAware {
     public void setUtente(Utente utente) {
         this.utente = utente;
     }
+
+
 }

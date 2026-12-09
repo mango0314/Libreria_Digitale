@@ -3,15 +3,21 @@ package it.unirc.pwm.biblioteca.pojo.recensione;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 import it.unirc.pwm.biblioteca.pojo.libro.Libro;
 import it.unirc.pwm.biblioteca.pojo.utente.Utente;
+import it.unirc.pwm.biblioteca.pojo.utente.UtenteDAOImpl;
 import it.unirc.pwm.biblioteca.util.HibernateUtil;
 
 public class RecensioneDAOImpl implements RecensioneDAO {
+	 private static final Logger DAO_LOGGER =
+	            LogManager.getLogger(UtenteDAOImpl.class);
+	    
 
     protected RecensioneDAOImpl() {}
 

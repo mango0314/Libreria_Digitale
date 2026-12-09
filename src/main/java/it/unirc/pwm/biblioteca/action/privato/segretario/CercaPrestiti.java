@@ -22,6 +22,7 @@ import it.unirc.pwm.biblioteca.pojo.prestito.PrestitoDAO;
 import it.unirc.pwm.biblioteca.pojo.prestito.Prestito;
 import it.unirc.pwm.biblioteca.pojo.prestito.PrestitoDAOFactory;
 import it.unirc.pwm.biblioteca.pojo.utente.Utente;
+import it.unirc.pwm.biblioteca.pojo.utente.UtenteDAOFactory;
 import it.unirc.pwm.biblioteca.util.UserAware;
 
 public class CercaPrestiti extends ActionSupport implements UserAware {
@@ -37,6 +38,7 @@ public class CercaPrestiti extends ActionSupport implements UserAware {
     private List<Prestito> prestiti;
     private List<Categoria> categorie;
     private List<Lingua> lingue;
+    private Utente utente_cercato;
     
 
     @Override
@@ -53,6 +55,8 @@ public class CercaPrestiti extends ActionSupport implements UserAware {
 
             PrestitoDAO prestitoDAO = PrestitoDAOFactory.getDAO();
             prestiti = prestitoDAO.getPrestitiByMemberId(memberId);
+            
+            utente_cercato = UtenteDAOFactory.getDAO().getUtenteByMember_Id(memberId);
             
 
             return SUCCESS;
@@ -93,6 +97,14 @@ public class CercaPrestiti extends ActionSupport implements UserAware {
 
 	public void setMemberId(String memberId) {
 		this.memberId = memberId;
+	}
+
+	public Utente getUtente_cercato() {
+		return utente_cercato;
+	}
+
+	public void setUtente_cercato(Utente utente_cercato) {
+		this.utente_cercato = utente_cercato;
 	}
 
 	

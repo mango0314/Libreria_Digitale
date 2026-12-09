@@ -508,20 +508,42 @@
 
 										</div>
 
-										<!-- Destra: commento -->
+										<!-- Destra: commento e pulsante elimina -->
 										<div class="col-sm-8 text-start">
 
-											<s:if test="#rec.testo != null && !#rec.testo.isEmpty()">
-												<p class="m-0 p-0 small"
-													style="white-space: normal; text-align: left; text-indent: 0; overflow-wrap: anywhere;">
-													<s:property value="#rec.testo" />
-												</p>
-											</s:if>
+											<div
+												class="d-flex justify-content-between align-items-start gap-2">
 
-											<s:else>
-												<p class="m-0 p-0 small text-muted fst-italic">Nessun
-													commento scritto.</p>
-											</s:else>
+												<div class="flex-grow-1">
+													<s:if test="#rec.testo != null && !#rec.testo.isEmpty()">
+														<p class="m-0 p-0 small"
+															style="white-space: normal; text-align: left; text-indent: 0; overflow-wrap: anywhere;">
+															<s:property value="#rec.testo" />
+														</p>
+													</s:if>
+
+													<s:else>
+														<p class="m-0 p-0 small text-muted fst-italic">Nessun
+															commento scritto.</p>
+													</s:else>
+												</div>
+
+												<s:form action="EliminaRecensione"
+													namespace="/privato/segretario" method="post"
+													theme="simple" cssClass="mb-0">
+
+													<s:hidden name="idRecensione" value="%{#rec.id}" />
+
+													<button type="submit"
+														class="btn btn-sm btn-outline-danger rounded-circle"
+														title="Elimina recensione"
+														onclick="return confirm('Vuoi davvero eliminare questa recensione?');">
+														<i class="fas fa-trash"></i>
+													</button>
+
+												</s:form>
+
+											</div>
 
 										</div>
 

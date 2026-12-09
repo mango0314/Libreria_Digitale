@@ -177,6 +177,28 @@ public class UtenteDAOImpl implements UtenteDAO {
         return res;
     }
     
+    public Utente getUtenteByMember_Id(String memberId) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Transaction transaction = null;
+        Utente res = null;
+        try {
+            transaction = session.beginTransaction();
+
+            res = session.createQuery(
+                    "from Utente u where u.memberId = :memberId", Utente.class)
+                .setParameter("memberId", memberId)
+                .uniqueResult();
+
+            transaction.commit();
+        } catch (HibernateException e) {
+            if (transaction != null) transaction.rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+        return res;
+    }
+    
     
     
     @Override
