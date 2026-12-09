@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE validators PUBLIC
+    "-//Apache Struts//XWork Validator 1.0.3//EN"
+    "http://struts.apache.org/dtds/xwork-validator-1.0.3.dtd">
+
+<validators>
+
+	<field name="utente.nome">
+		<field-validator type="requiredstring">
+			<message>Il nome è obbligatorio.</message>
+		</field-validator>
+
+		<field-validator type="regex">
+			<param name="regex">
+				^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$
+			</param>
+			<message>Il nome può contenere solo lettere, spazi, apostrofi e
+				trattini.</message>
+		</field-validator>
+
+		<field-validator type="stringlength">
+			<param name="maxLength">255</param>
+			<message>Il nome non può superare 255 caratteri.</message>
+		</field-validator>
+	</field>
+
+	<field name="utente.cognome">
+		<field-validator type="requiredstring">
+			<message>Il cognome è obbligatorio.</message>
+		</field-validator>
+
+		<field-validator type="regex">
+			<param name="regex">
+				^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$
+			</param>
+			<message>Il cognome può contenere solo lettere, spazi, apostrofi e
+				trattini.</message>
+		</field-validator>
+
+		<field-validator type="stringlength">
+			<param name="maxLength">255</param>
+			<message>Il cognome non può superare 255 caratteri.</message>
+		</field-validator>
+	</field>
+
+
+	<field name="utente.dataNascita">
+		<field-validator type="required">
+			<message key="utente.dataNascita.required" />
+		</field-validator>
+		<field-validator type="conversion">
+			<message key="utente.dataNascita.conversion" />
+		</field-validator>
+	</field>
+
+	<field name="utente.telefono">
+		<field-validator type="requiredstring">
+			<message>Il telefono è obbligatorio.</message>
+		</field-validator>
+
+		<field-validator type="regex">
+			<param name="regex">
+				^(?:\+39)?\s?(?:3\d{2}|0\d{1,4})[\s.-]?\d{5,10}$
+			</param>
+			<message>Inserisci un numero di telefono italiano valido.</message>
+		</field-validator>
+
+		<field-validator type="stringlength">
+			<param name="maxLength">30</param>
+			<message>Il telefono non può superare 30 caratteri.</message>
+		</field-validator>
+	</field>
+
+	<field name="utente.email">
+		<field-validator type="requiredstring">
+			<message key="utente.email.required" />
+		</field-validator>
+		<field-validator type="email">
+			<message key="utente.email.invalid" />
+		</field-validator>
+	</field>
+
+	<field name="utente.password">
+		<field-validator type="requiredstring">
+			<message key="utente.password.required" />
+		</field-validator>
+		<field-validator type="passwordstrenght">
+			<message key="utente.password.invalid" />
+		</field-validator>
+	</field>
+
+	<field name="passwordConferma">
+		<field-validator type="requiredstring">
+			<message key="passwordConferma.required" />
+		</field-validator>
+		<field-validator type="fieldexpression">
+			<param name="expression">
+				utente != null &amp;&amp; utente.password != null &amp;&amp;
+				utente.password.equals(passwordConferma)
+			</param>
+			<message key="passwordConferma.match" />
+		</field-validator>
+	</field>
+
+</validators>

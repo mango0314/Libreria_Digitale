@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generated 3 nov 2026, 14:41:23 by Hibernate Tools 6.5.1.Final --><!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class catalog="progetto_pwm" name="it.unirc.pwm.biblioteca.pojo.utente.Utente" optimistic-lock="none" table="utente">
+        <id name="id" type="java.lang.Integer">
+            <column name="id"/>
+            <generator class="identity"/>
+        </id>
+        <property name="nome" type="string">
+            <column length="255" name="nome" not-null="true"/>
+        </property>
+        <property name="cognome" type="string">
+            <column length="255" name="cognome" not-null="true"/>
+        </property>
+        <property name="dataNascita" type="date">
+            <column length="10" name="data_nascita" not-null="true"/>
+        </property>
+        <property name="telefono" type="string">
+            <column length="30" name="telefono" unique="true"/>
+        </property>
+        <property name="email" type="string">
+            <column length="255" name="email" not-null="true" unique="true"/>
+        </property>
+        <property name="password" type="string">
+            <column length="255" name="password" not-null="true"/>
+        </property>
+        <property name="segretario" type="boolean">
+            <column name="segretario" not-null="true"/>
+        </property>
+        <property name="memberId" type="string">
+            <column length="255" name="member_id" not-null="true" unique="true"/>
+        </property>
+        <set fetch="select" inverse="true" lazy="true" name="recensiones" table="recensione">
+            <key>
+                <column name="id_utente" not-null="true"/>
+            </key>
+            <one-to-many class="it.unirc.pwm.biblioteca.pojo.recensione.Recensione"/>
+        </set>
+        <set fetch="select" inverse="true" lazy="true" name="prestitos" table="prestito">
+            <key>
+                <column name="id_utente" not-null="true"/>
+            </key>
+            <one-to-many class="it.unirc.pwm.biblioteca.pojo.prestito.Prestito"/>
+        </set>
+    </class>
+</hibernate-mapping>

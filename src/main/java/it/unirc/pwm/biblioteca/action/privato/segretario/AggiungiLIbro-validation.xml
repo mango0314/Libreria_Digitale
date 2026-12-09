@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE validators PUBLIC
+        "-//Apache Struts//XWork Validator 1.0.3//EN"
+        "http://struts.apache.org/dtds/xwork-validator-1.0.3.dtd">
+
+<validators>
+
+	<!-- Validazione dei campi del libro -->
+	<field name="libro">
+		<field-validator type="visitor">
+			<param name="context">libro</param>
+			<param name="appendPrefix">true</param>
+			<message>Errore nei dati del libro.</message>
+		</field-validator>
+	</field>
+
+
+	<!-- Data pubblicazione -->
+	<field name="dataPubblicazione">
+		<field-validator type="requiredstring">
+			<param name="trim">true</param>
+			<message>La data di pubblicazione è obbligatoria.</message>
+		</field-validator>
+	</field>
+
+	<!-- Categoria obbligatoria -->
+	<field name="idCategoria">
+		<field-validator type="required">
+			<message>Seleziona una categoria.</message>
+		</field-validator>
+	</field>
+
+	<!-- Lingua obbligatoria -->
+	<field name="idLingua">
+		<field-validator type="required">
+			<message>Seleziona una lingua.</message>
+		</field-validator>
+	</field>
+
+	<!-- Editore obbligatorio -->
+	<field name="idEditore">
+		<field-validator type="required">
+			<message>Seleziona un editore.</message>
+		</field-validator>
+	</field>
+
+</validators>

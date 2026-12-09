@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generated 3 nov 2026, 14:41:23 by Hibernate Tools 6.5.1.Final --><!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class catalog="progetto_pwm" name="it.unirc.pwm.biblioteca.pojo.prestito.Prestito" optimistic-lock="none" table="prestito">
+        <id name="id" type="java.lang.Integer">
+            <column name="id"/>
+            <generator class="identity"/>
+        </id>
+        <many-to-one class="it.unirc.pwm.biblioteca.pojo.utente.Utente" fetch="join" name="utente">
+            <column name="id_utente" not-null="true"/>
+        </many-to-one>
+        <many-to-one class="it.unirc.pwm.biblioteca.pojo.libro.Libro" fetch="join" name="libro">
+            <column name="id_libro" not-null="true"/>
+        </many-to-one>
+        <property name="dataInizio" type="date">
+            <column length="10" name="data_inizio" not-null="false"/>
+        </property>
+        <property name="dataFine" type="date">
+            <column length="10" name="data_fine" not-null="false"/>
+        </property>
+        <property name="dataRestituzione" type="date">
+            <column length="10" name="data_restituzione"/>
+        </property>
+        <property name="stato" type="int">
+            <column name="stato" not-null="true"/>
+        </property>
+    </class>
+</hibernate-mapping>

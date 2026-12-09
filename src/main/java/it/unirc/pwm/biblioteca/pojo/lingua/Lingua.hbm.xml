@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generated 3 nov 2026, 14:41:23 by Hibernate Tools 6.5.1.Final --><!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class catalog="progetto_pwm" name="it.unirc.pwm.biblioteca.pojo.lingua.Lingua" optimistic-lock="none" table="lingua">
+        <id name="id" type="java.lang.Integer">
+            <column name="id"/>
+            <generator class="identity"/>
+        </id>
+        <property name="code" type="string">
+            <column length="3" name="code" not-null="true" unique="true"/>
+        </property>
+        <property name="nome" type="string">
+            <column length="50" name="nome" not-null="true" unique="true"/>
+        </property>
+        <set fetch="select" inverse="true" lazy="true" name="libros" table="libro">
+            <key>
+                <column name="lingua_id" not-null="true"/>
+            </key>
+            <one-to-many class="it.unirc.pwm.biblioteca.pojo.libro.Libro"/>
+        </set>
+    </class>
+</hibernate-mapping>

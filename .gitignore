@@ -1,0 +1,49 @@
+# --- Compilati e build ---
+bin/
+target/
+build/
+out/
+*.class
+WebContent/WEB-INF/classes/
+src/main/webapp/WEB-INF/classes/
+
+# --- Eclipse ---
+.classpath
+.project
+.settings/
+.metadata/
+.springBeans
+.apt_generated/
+.factorypath
+*.launch
+
+# --- Tomcat / server locali ---
+Servers/
+.tomcat/
+work/
+*.pid
+
+# --- Pacchetti e archivi ---
+*.war
+*.ear
+*.jar
+!WebContent/WEB-INF/lib/*.jar
+
+# --- Log e temporanei ---
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Configurazioni con credenziali (locali) ---
+hibernate.cfg.xml
+*.local
+.env

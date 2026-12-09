@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generated 3 nov 2026, 14:41:23 by Hibernate Tools 6.5.1.Final --><!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class catalog="progetto_pwm" name="it.unirc.pwm.biblioteca.pojo.recensione.Recensione" optimistic-lock="none" table="recensione">
+        <id name="id" type="java.lang.Integer">
+            <column name="id"/>
+            <generator class="identity"/>
+        </id>
+        <many-to-one class="it.unirc.pwm.biblioteca.pojo.utente.Utente" lazy="false" fetch="select" name="utente">
+            <column name="id_utente" not-null="false"/>
+        </many-to-one>
+        <many-to-one class="it.unirc.pwm.biblioteca.pojo.libro.Libro" fetch="select" name="libro">
+            <column name="id_libro" not-null="true"/>
+        </many-to-one>
+        <property name="stelle" type="int">
+            <column name="stelle" not-null="true"/>
+        </property>
+        <property name="testo" type="string">
+            <column length="65535" name="testo"/>
+        </property>
+        <property name="dataRecensione" type="date">
+            <column length="10" name="data_recensione" not-null="true"/>
+        </property>
+    </class>
+</hibernate-mapping>

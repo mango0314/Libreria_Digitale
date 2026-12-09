@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE validators PUBLIC
+        "-//Apache Struts//XWork Validator 1.0.3//EN"
+        "http://struts.apache.org/dtds/xwork-validator-1.0.3.dtd">
+
+<validators>
+
+    <!-- Titolo -->
+    <field name="titolo">
+        <field-validator type="requiredstring">
+            <param name="trim">true</param>
+            <message>Il titolo è obbligatorio.</message>
+        </field-validator>
+
+        <field-validator type="stringlength">
+            <param name="maxLength">255</param>
+            <message>Il titolo non può superare 255 caratteri.</message>
+        </field-validator>
+    </field>
+
+    <!-- ISBN -->
+    <field name="isbn">
+        <field-validator type="requiredstring">
+            <param name="trim">true</param>
+            <message>L'ISBN è obbligatorio.</message>
+        </field-validator>
+
+        <field-validator type="regex">
+            <param name="regex"><![CDATA[^\d{13}$]]></param>
+            <message>L'ISBN deve contenere 13 cifre.</message>
+        </field-validator>
+    </field>
+
+   
+
+    <!-- Descrizione -->
+    <field name="descrizione">
+        <field-validator type="stringlength">
+            <param name="maxLength">1000</param>
+            <message>La descrizione non può superare 1000 caratteri.</message>
+        </field-validator>
+    </field>
+
+    <!-- Numero pagine -->
+    <field name="numeroPagine">
+        <field-validator type="int">
+            <param name="min">1</param>
+            <message>Il numero di pagine deve essere maggiore di 0.</message>
+        </field-validator>
+    </field>
+
+</validators>

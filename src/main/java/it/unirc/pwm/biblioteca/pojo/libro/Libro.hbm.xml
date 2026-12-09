@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generated 3 nov 2026, 14:41:23 by Hibernate Tools 6.5.1.Final --><!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class catalog="progetto_pwm" name="it.unirc.pwm.biblioteca.pojo.libro.Libro" optimistic-lock="none" table="libro">
+        <id name="id" type="java.lang.Integer">
+            <column name="id"/>
+            <generator class="identity"/>
+        </id>
+        <many-to-one class="it.unirc.pwm.biblioteca.pojo.lingua.Lingua" lazy = "false" fetch="select" name="lingua">
+            <column name="lingua_id" not-null="true"/>
+        </many-to-one>
+        <many-to-one class="it.unirc.pwm.biblioteca.pojo.editore.Editore" lazy="false" fetch="select" name="editore">
+            <column name="editore_id" not-null="true"/>
+        </many-to-one>
+        <many-to-one class="it.unirc.pwm.biblioteca.pojo.categoria.Categoria" lazy="false" fetch="select" name="categoria">
+            <column name="categoria_id" not-null="true"/>
+        </many-to-one>
+        <property name="titolo" type="string">
+            <column length="255" name="titolo" not-null="true"/>
+        </property>
+        <property name="dataPubblicazione" type="date">
+            <column length="10" name="data_pubblicazione" not-null="true"/>
+        </property>
+        <property name="descrizione" type="string">
+            <column length="65535" name="descrizione"/>
+        </property>
+        <property name="numeroPagine" type="java.lang.Integer">
+            <column name="numero_pagine"/>
+        </property>
+        <property name="disponibilita" type="boolean">
+            <column name="disponibilita" not-null="true"/>
+        </property>
+        <property name="isbn" type="string">
+            <column length="13" name="isbn" not-null="true" unique="true"/>
+        </property>
+        <set fetch="select" inverse="true" lazy="true" name="prestitos" table="prestito"  cascade="all-delete-orphan">
+            <key>
+                <column name="id_libro" not-null="true"/>
+            </key>
+            <one-to-many class="it.unirc.pwm.biblioteca.pojo.prestito.Prestito"/>
+        </set>
+        <set fetch="select" inverse="true" lazy="false" name="recensiones" table="recensione"  cascade="all-delete-orphan">
+            <key>
+                <column name="id_libro" not-null="true"/>
+            </key>
+            <one-to-many class="it.unirc.pwm.biblioteca.pojo.recensione.Recensione"/>
+        </set>
+        <set fetch="select" inverse="false" lazy="false" name="autores" table="autore_libro">
+            <key>
+                <column name="id_libro" not-null="true"/>
+            </key>
+            <many-to-many class="it.unirc.pwm.biblioteca.pojo.autore.Autore">
+                <column name="id_autore" not-null="true"/>
+            </many-to-many>
+        </set>
+    </class>
+</hibernate-mapping>
