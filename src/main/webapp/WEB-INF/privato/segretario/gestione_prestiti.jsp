@@ -89,7 +89,60 @@
 				</div>
 			</s:if>
 
-
+<!-- Dati dell'utente cercato  -->
+			<s:if test="utente_cercato != null">
+				<div class="row justify-content-center mb-4">
+					<div class="col-12 col-lg-10">
+						<div class="card shadow-sm border-0 rounded-4">
+							<div class="card-body p-4">
+								<div
+									class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+									<h4 class="mb-0">
+										<i class="fas fa-user me-2 text-primary"></i>
+										<s:property value="utente_cercato.nome" />
+										<s:property value="utente_cercato.cognome" />
+									</h4>
+									<span class="badge bg-primary rounded-pill"> Member ID:
+										<s:property value="utente_cercato.memberId" />
+									</span>
+								</div>
+								<div class="row g-3">
+									<div class="col-md-4">
+										<div class="p-3 bg-light rounded-3">
+											<small class="text-muted d-block">Email</small> <strong><s:property
+													value="utente_cercato.email" /></strong>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="p-3 bg-light rounded-3">
+											<small class="text-muted d-block">Telefono</small> <strong>
+												<s:if
+													test="utente_cercato.telefono != null && !utente_cercato.telefono.isEmpty()">
+													<s:property value="utente_cercato.telefono" />
+												</s:if> <s:else>Non indicato</s:else>
+											</strong>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="p-3 bg-light rounded-3">
+											<small class="text-muted d-block">Data di nascita</small> <strong>
+												<s:date name="utente_cercato.dataNascita"
+													format="dd/MM/yyyy" />
+											</strong>
+										</div>
+									</div>
+								</div>
+								
+							</div>
+						</div>
+					</div>
+				</div>
+			</s:if>
+			<s:elseif test="memberId != null && !memberId.trim().isEmpty()">
+				<div class="alert alert-warning text-center mb-4" role="alert">
+					Nessun utente trovato per il member ID inserito.</div>
+			</s:elseif>
+			
 
 			<!-- Elenco prestiti -->
 			<s:if test="prestiti != null && !prestiti.isEmpty()">
