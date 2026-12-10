@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE validators PUBLIC
+        "-//Apache Struts//XWork Validator 1.0.3//EN"
+        "http://struts.apache.org/dtds/xwork-validator-1.0.3.dtd">
+
+<validators>
+
+    <field name="idLibro">
+        <field-validator type="required">
+            <message>Libro non selezionato.</message>
+        </field-validator>
+    </field>
+
+    <field name="titolo">
+        <field-validator type="requiredstring">
+            <param name="trim">true</param>
+            <message>Il titolo è obbligatorio.</message>
+        </field-validator>
+        <field-validator type="stringlength">
+            <param name="maxLength">255</param>
+            <param name="trim">true</param>
+            <message>Il titolo è troppo lungo (max 255 caratteri).</message>
+        </field-validator>
+    </field>
+
+    <field name="idCategoria">
+        <field-validator type="required">
+            <message>Seleziona una categoria.</message>
+        </field-validator>
+        <field-validator type="int">
+            <param name="min">1</param>
+            <message>Seleziona una categoria valida.</message>
+        </field-validator>
+    </field>
+
+</validators>
