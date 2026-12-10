@@ -12,7 +12,7 @@
 <meta name="description"
 	content="Cerca i prestiti di un utente della Biblioteca Digitale tramite il suo member ID." />
 
-<title>Cerca prestiti | Biblioteca Digitale</title>
+<title>Cerca Utente | Biblioteca Digitale</title>
 
 <!-- Favicon -->
 <link rel="icon" type="image/x-icon"
@@ -51,7 +51,7 @@
 
 		<div class="container">
 
-			<h1 class="masthead-heading text-uppercase mb-0">Cerca prestiti</h1>
+			<h1 class="masthead-heading text-uppercase mb-0">Cerca Utente</h1>
 
 			<div class="divider-custom divider-light">
 
@@ -65,14 +65,14 @@
 
 			</div>
 
-			<p class="masthead-subheading font-weight-light mb-0">Cerca i
-				prestiti di un utente tramite il suo member ID</p>
+			<p class="masthead-subheading font-weight-light mb-0">Cerca un utente
+				 e i suoi prestiti inserendo il member ID</p>
 
 		</div>
 	</header>
 
 	<!-- Ricerca prestiti -->
-	<section class="page-section" id="cercaPrestiti">
+	<section class="page-section" id="cercaUtente">
 		<div class="container">
 		
 			<s:if test="hasActionErrors()">
@@ -98,9 +98,9 @@
 					<div class="card shadow-sm border-0 rounded-4">
 						<div class="card-body p-4">
 
-							<h4 class="mb-3">Ricerca prestiti</h4>
+							<h4 class="mb-3">Ricerca Utente</h4>
 
-							<s:form action="CercaPrestiti" method="post" theme="simple">
+							<s:form action="GestioneUtente" method="post" theme="simple">
 
 								<div class="input-group">
 									<s:textfield name="memberId" id="memberId"

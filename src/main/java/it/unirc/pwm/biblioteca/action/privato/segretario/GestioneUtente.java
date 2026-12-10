@@ -25,7 +25,7 @@ import it.unirc.pwm.biblioteca.pojo.utente.Utente;
 import it.unirc.pwm.biblioteca.pojo.utente.UtenteDAOFactory;
 import it.unirc.pwm.biblioteca.util.UserAware;
 
-public class CercaPrestiti extends ActionSupport implements UserAware {
+public class GestioneUtente extends ActionSupport implements UserAware {
 
     private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = LogManager.getLogger(Prestito.class);
@@ -45,6 +45,11 @@ public class CercaPrestiti extends ActionSupport implements UserAware {
     public String execute() {
         try {
         	
+        	if (memberId == null || memberId.trim().isEmpty()) {
+        	    addActionError("Member ID mancante.");
+        	    return INPUT;
+        	}
+        	
             
             
             
@@ -62,8 +67,8 @@ public class CercaPrestiti extends ActionSupport implements UserAware {
             return SUCCESS;
 
         } catch (Exception e) {
-            LOGGER.error("Errore nel caricamento dei prestiti", e);
-            addActionError("Impossibile caricare i prestiti. Riprova più tardi.");
+            LOGGER.error("Errore nel caricamento dell'utente e dei prestiti", e);
+            addActionError("Impossibile caricare l'utente e i prrestiti associati. Riprova più tardi.");
             return ERROR;
         }
     }

@@ -36,7 +36,7 @@
             </key>
             <one-to-many class="it.unirc.pwm.biblioteca.pojo.recensione.Recensione"/>
         </set>
-        <set fetch="select" inverse="true" lazy="true" name="prestitos" table="prestito">
+        <set fetch="select" inverse="true" lazy="true" cascade="delete" name="prestitos" table="prestito">
             <key>
                 <column name="id_utente" not-null="true"/>
             </key>

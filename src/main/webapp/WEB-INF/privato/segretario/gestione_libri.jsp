@@ -12,7 +12,7 @@
 <meta name="description"
 	content="Esplora il catalogo della Biblioteca Digitale e cerca i libri per titolo." />
 
-<title>Catalogo | Biblioteca Digitale</title>
+<title>Gestione Libri | Biblioteca Digitale</title>
 
 <!-- Favicon -->
 <link rel="icon" type="image/x-icon"

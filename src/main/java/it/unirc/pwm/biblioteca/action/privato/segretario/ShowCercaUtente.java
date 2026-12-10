@@ -5,7 +5,7 @@ import org.apache.struts2.ActionSupport;
 import it.unirc.pwm.biblioteca.pojo.utente.Utente;
 import it.unirc.pwm.biblioteca.util.UserAware;
 
-public class ShowCercaPrestiti extends ActionSupport implements UserAware {
+public class ShowCercaUtente extends ActionSupport implements UserAware {
 
 	/**
 	 * 

@@ -12,7 +12,7 @@
 <meta name="description"
 	content="Cerca i prestiti di un utente della Biblioteca Digitale tramite il suo member ID." />
 
-<title>Cerca prestiti | Biblioteca Digitale</title>
+<title>Gestione Utente e Prestiti | Biblioteca Digitale</title>
 
 <!-- Favicon -->
 <link rel="icon" type="image/x-icon"
@@ -42,7 +42,8 @@
 <body id="page-top">
 
 	<!-- Navigation -->
-	<%@ include file="/WEB-INF/privato/segretario/frame_navigation_segretario.jsp"%>
+	<%@ include
+		file="/WEB-INF/privato/segretario/frame_navigation_segretario.jsp"%>
 
 	<!-- Masthead -->
 	<header class="masthead bg-primary text-white text-center"
@@ -50,7 +51,7 @@
 
 		<div class="container">
 
-			<h1 class="masthead-heading text-uppercase mb-0">Cerca prestiti</h1>
+			<h1 class="masthead-heading text-uppercase mb-0">Gestione Utente e Prestiti</h1>
 
 			<div class="divider-custom divider-light">
 
@@ -89,10 +90,92 @@
 				</div>
 			</s:if>
 
+			<!-- Dati dell'utente cercato  NUOVO -->
+			<s:if test="utente_cercato != null">
 
+				<div class="row justify-content-center">
+					<div class="col-12 col-lg-10">
+						<h2 class="mb-3">
+							<i class="fas fa-user me-2 text-primary"></i> Utente
+						</h2>
+					</div>
+				</div>
+
+				<div class="row justify-content-center mb-4">
+					<div class="col-12 col-lg-10">
+						<div class="card shadow-sm border-0 rounded-4">
+							<div class="card-body p-4">
+								<div
+									class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+									<h4 class="mb-0">
+										<i class="text-primary"></i>
+										<s:property value="utente_cercato.nome" />
+										<s:property value="utente_cercato.cognome" />
+									</h4>
+									<span class="badge bg-primary rounded-pill"> Member ID:
+										<s:property value="utente_cercato.memberId" />
+									</span>
+								</div>
+								<div class="row g-3">
+									<div class="col-md-4">
+										<div class="p-3 bg-light rounded-3">
+											<small class="text-muted d-block">Email</small> <strong><s:property
+													value="utente_cercato.email" /></strong>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="p-3 bg-light rounded-3">
+											<small class="text-muted d-block">Telefono</small> <strong>
+												<s:if
+													test="utente_cercato.telefono != null && !utente_cercato.telefono.isEmpty()">
+													<s:property value="utente_cercato.telefono" />
+												</s:if> <s:else>Non indicato</s:else>
+											</strong>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="p-3 bg-light rounded-3">
+											<small class="text-muted d-block">Data di nascita</small> <strong>
+												<s:date name="utente_cercato.dataNascita"
+													format="dd/MM/yyyy" />
+											</strong>
+										</div>
+									</div>
+								</div>
+								<!-- Azioni sull'utente -->
+								<div class="d-flex justify-content-end mt-4">
+									<s:form action="EliminaUtente" namespace="/privato/segretario" method="post" theme="simple"
+										onsubmit="return confirm('Eliminare definitivamente questo utente? L\\'operazione non è reversibile.');">
+
+										<s:hidden name="memberId" value="%{utente_cercato.memberId}" />
+
+										<button type="submit" class="btn btn-danger">
+											<i class="fas fa-trash"></i> Elimina utente
+										</button>
+
+									</s:form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</s:if>
+			<s:elseif test="memberId != null && !memberId.trim().isEmpty()">
+				<div class="alert alert-warning text-center mb-4" role="alert">
+					Nessun utente trovato per il member ID inserito.</div>
+			</s:elseif>
+			<!-- /NUOVO -->
 
 			<!-- Elenco prestiti -->
 			<s:if test="prestiti != null && !prestiti.isEmpty()">
+
+				<div class="row justify-content-center">
+					<div class="col-12 col-lg-10">
+						<h2 class="mb-3">
+							<i class="fas fa-book me-2 text-primary"></i> Prestiti associati
+						</h2>
+					</div>
+				</div>
 
 				<div class="row justify-content-center">
 

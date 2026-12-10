@@ -63,8 +63,8 @@
 			<div class="row justify-content-center mb-4">
 
 				<div class="col-md-3 mb-3">
-					<s:a action="ShowCercaPrestiti" namespace='/privato/segretario' cssClass="btn btn-primary btn-lg btn-block">
-						<i class="fas fa-book"></i> Gestione Prestiti
+					<s:a action="ShowCercaUtente" namespace='/privato/segretario' cssClass="btn btn-primary btn-lg btn-block">
+						<i class="fas fa-book"></i> Gestione Utente e prestiti
                         </s:a>
 				</div>
 
@@ -75,11 +75,7 @@
                         </s:a>
 				</div>
 				
-				<div class="col-md-3 mb-3">
-					<s:a action="GestioneUtenti" namespace='/privato' cssClass="btn btn-info btn-lg btn-block">
-						<i class="fas fa-star"></i> Gestione Utenti
-                        </s:a>
-				</div>
+				
 
 
 			</div>

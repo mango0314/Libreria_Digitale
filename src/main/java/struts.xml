@@ -97,95 +97,101 @@
 			<interceptor name="authenticationInterceptor"
 				class="it.unirc.pwm.biblioteca.util.AuthenticationInterceptor" />
 
+			<interceptor name="store"
+				class="org.apache.struts2.interceptor.MessageStoreInterceptor" />
+
 			<!-- definizione di un nuovo stack di interceptor -->
 			<interceptor-stack name="privatoStack">
 				<interceptor-ref name="authenticationInterceptor" />
 				<interceptor-ref name="defaultStack" />
+				<interceptor-ref name="store">
+					<param name="operationMode">AUTOMATIC</param>
+				</interceptor-ref>
 			</interceptor-stack>
-		</interceptors>
-		<default-interceptor-ref name="privatoStack" /> <!-- sto dicendo che per questo package di defult devi usare il secureStack -->
+			</interceptors>
+			<default-interceptor-ref name="privatoStack" /> <!-- sto dicendo che per questo package di defult devi usare il secureStack -->
 
 
 
-		<global-results>
-			<result name="login" type="redirect">/ShowLogin</result>
-		</global-results>
+			<global-results>
+				<result name="login" type="redirect">/ShowLogin</result>
+			</global-results>
 
-		<action name="HomePrivato"
-			class="it.unirc.pwm.biblioteca.action.privato.HomePrivato">
-			<result name="success">/WEB-INF/privato/index_privato.jsp</result>
-		</action>
+			<action name="HomePrivato"
+				class="it.unirc.pwm.biblioteca.action.privato.HomePrivato">
+				<result name="success">/WEB-INF/privato/index_privato.jsp</result>
+			</action>
 
-		<action name="MioProfilo"
-			class="it.unirc.pwm.biblioteca.action.privato.MioProfilo">
-			<result name="success">/WEB-INF/privato/mio_profilo.jsp</result>
-		</action>
+			<action name="MioProfilo"
+				class="it.unirc.pwm.biblioteca.action.privato.MioProfilo">
+				<result name="success">/WEB-INF/privato/mio_profilo.jsp</result>
+			</action>
 
-		<action name="Catalogo"
-			class="it.unirc.pwm.biblioteca.action.privato.Catalogo">
-			<result name="success">/WEB-INF/privato/catalogo_privato.jsp</result>
-			<result name="input">/WEB-INF/privato/catalogo_privato.jsp</result>
-		</action>
+			<action name="Catalogo"
+				class="it.unirc.pwm.biblioteca.action.privato.Catalogo">
+				<result name="success">/WEB-INF/privato/catalogo_privato.jsp</result>
+				<result name="input">/WEB-INF/privato/catalogo_privato.jsp</result>
+			</action>
 
-		<action name="PrestitoAction"
-			class="it.unirc.pwm.biblioteca.action.privato.PrestitoAction">
-			<result name="success">/WEB-INF/privato/prestiti.jsp</result>
-		</action>
+			<action name="PrestitoAction"
+				class="it.unirc.pwm.biblioteca.action.privato.PrestitoAction">
+				<result name="success">/WEB-INF/privato/prestiti.jsp</result>
+			</action>
 
-		<action name="RichiediPrestito"
-			class="it.unirc.pwm.biblioteca.action.privato.RichiediPrestito">
-			<result name="success" type="redirectAction">
-				<param name="actionName">PrestitoAction</param>
-				<param name="namespace">/privato</param>
-			</result>
-		</action>
-
-
-		<action name="Recensioni"
-			class="it.unirc.pwm.biblioteca.action.privato.Recensioni">
-			<result name="success">/WEB-INF/privato/recensioni.jsp</result>
-			<result name="error">/WEB-INF/privato/recensioni.jsp</result>
+			<action name="RichiediPrestito"
+				class="it.unirc.pwm.biblioteca.action.privato.RichiediPrestito">
+				<result name="success" type="redirectAction">
+					<param name="actionName">PrestitoAction</param>
+					<param name="namespace">/privato</param>
+				</result>
+			</action>
 
 
-		</action>
-
-		<action name="AggiungiRecensione"
-			class="it.unirc.pwm.biblioteca.action.privato.AggiungiRecensione">
-			<result name="success" type="redirectAction">
-				<param name="actionName">Recensioni</param>
-				<param name="namespace">/privato</param>
-			</result>
-			<result name="input" type="redirectAction">
-				<param name="actionName">Catalogo</param>
-				<param name="namespace">/privato</param>
-			</result>
-			<result name="error" type="redirectAction">
-				<param name="actionName">Catalogo</param>
-				<param name="namespace">/privato</param>
-			</result>
-		</action>
-
-		<action name="EliminaRecensione"
-			class="it.unirc.pwm.biblioteca.action.privato.EliminaRecensione">
-			<result name="success" type="redirectAction">
-				<param name="actionName">Recensioni</param>
-				<param name="namespace">/privato</param>
-			</result>
-			<result name="error" type="redirectAction">
-				<param name="actionName">Recensioni</param>
-				<param name="namespace">/privato</param>
-			</result>
-
-		</action>
+			<action name="Recensioni"
+				class="it.unirc.pwm.biblioteca.action.privato.Recensioni">
+				<result name="success">/WEB-INF/privato/recensioni.jsp</result>
+				<result name="error">/WEB-INF/privato/recensioni.jsp</result>
 
 
-		<action name="Logout"
-			class="it.unirc.pwm.biblioteca.action.privato.Logout">
-			<result name="success" type="redirectAction">
-				<param name="actionName">ShowLogin</param>
-				<param name="namespace">/</param>
-			</result>
-		</action>
+			</action>
+
+			<action name="AggiungiRecensione"
+				class="it.unirc.pwm.biblioteca.action.privato.AggiungiRecensione">
+				<result name="success" type="redirectAction">
+					<param name="actionName">Recensioni</param>
+					<param name="namespace">/privato</param>
+				</result>
+				<result name="input" type="redirectAction">
+					<param name="actionName">Catalogo</param>
+					<param name="namespace">/privato</param>
+				</result>
+				<result name="error" type="redirectAction">
+					<param name="actionName">Catalogo</param>
+					<param name="namespace">/privato</param>
+				</result>
+			</action>
+
+			<action name="EliminaRecensione"
+				class="it.unirc.pwm.biblioteca.action.privato.EliminaRecensione">
+				<result name="success" type="redirectAction">
+					<param name="actionName">Recensioni</param>
+					<param name="namespace">/privato</param>
+				</result>
+				<result name="error" type="redirectAction">
+					<param name="actionName">Recensioni</param>
+					<param name="namespace">/privato</param>
+				</result>
+
+			</action>
+
+
+			<action name="Logout"
+				class="it.unirc.pwm.biblioteca.action.privato.Logout">
+				<result name="success" type="redirectAction">
+					<param name="actionName">ShowLogin</param>
+					<param name="namespace">/</param>
+				</result>
+			</action>
 
 
 	</package>
@@ -198,10 +204,16 @@
 			<interceptor name="segretarioInterceptor"
 				class="it.unirc.pwm.biblioteca.util.SegretarioInterceptor" />
 
+			<interceptor name="store"
+				class="org.apache.struts2.interceptor.MessageStoreInterceptor" />
+
 			<interceptor-stack name="segretarioStack">
 				<interceptor-ref name="authenticationInterceptor" />
 				<interceptor-ref name="segretarioInterceptor" />
 				<interceptor-ref name="defaultStack" />
+				<interceptor-ref name="store">
+					<param name="operationMode">AUTOMATIC</param>
+				</interceptor-ref>
 			</interceptor-stack>
 		</interceptors>
 		<default-interceptor-ref
@@ -215,24 +227,24 @@
 		</global-results>
 
 
-		<action name="ShowCercaPrestiti"
-			class="it.unirc.pwm.biblioteca.action.privato.segretario.ShowCercaPrestiti">
-			<result name="success">/WEB-INF/privato/segretario/cerca_prestiti.jsp
+		<action name="ShowCercaUtente"
+			class="it.unirc.pwm.biblioteca.action.privato.segretario.ShowCercaUtente">
+			<result name="success">/WEB-INF/privato/segretario/cerca_utente.jsp
 			</result>
 
 
 		</action>
 
-		<action name="CercaPrestiti"
-			class="it.unirc.pwm.biblioteca.action.privato.segretario.CercaPrestiti">
-			<result name="success">/WEB-INF/privato/segretario/gestione_prestiti.jsp
+		<action name="GestioneUtente"
+			class="it.unirc.pwm.biblioteca.action.privato.segretario.GestioneUtente">
+			<result name="success">/WEB-INF/privato/segretario/gestione_utente_prestiti.jsp
 			</result>
 			<result name="input" type="redirectAction">
-				<param name="actionName">ShowCercaPrestiti</param>
+				<param name="actionName">ShowCercaUtente</param>
 				<param name="namespace">/privato/segretario</param>
 			</result>
 			<result name="error" type="redirectAction">
-				<param name="actionName">ShowCercaPrestiti</param>
+				<param name="actionName">ShowCercaUtente</param>
 				<param name="namespace">/privato/segretario</param>
 			</result>
 
@@ -328,6 +340,25 @@
 			<result name="error" type="redirectAction">
 				<param name="actionName">GestioneLibri</param>
 				<param name="namespace">/privato/segretario</param>
+			</result>
+
+		</action>
+
+
+		<action name="EliminaUtente"
+			class="it.unirc.pwm.biblioteca.action.privato.segretario.EliminaUtente">
+			<result name="success" type="redirectAction">
+				<param name="actionName">ShowCercaUtente</param>
+				<param name="namespace">/privato/segretario</param>
+			</result>
+			<result name="input" type="redirectAction">
+				<param name="actionName">ShowCercaUtente</param>
+				<param name="namespace">/privato/segretario</param>
+			</result>
+			<result name="error" type="redirectAction">
+				<param name="actionName">GestioneUtente</param>
+				<param name="namespace">/privato/segretario</param>
+				<param name="memberId">${memberId}</param>
 			</result>
 
 		</action>
