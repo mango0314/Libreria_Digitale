@@ -51,7 +51,8 @@
 
 		<div class="container">
 
-			<h1 class="masthead-heading text-uppercase mb-0">Gestione Utente e Prestiti</h1>
+			<h1 class="masthead-heading text-uppercase mb-0">Gestione Utente
+				e Prestiti</h1>
 
 			<div class="divider-custom divider-light">
 
@@ -90,7 +91,7 @@
 				</div>
 			</s:if>
 
-			<!-- Dati dell'utente cercato  NUOVO -->
+			<!-- Dati dell'utente cercato -->
 			<s:if test="utente_cercato != null">
 
 				<div class="row justify-content-center">
@@ -100,7 +101,6 @@
 						</h2>
 					</div>
 				</div>
-
 				<div class="row justify-content-center mb-4">
 					<div class="col-12 col-lg-10">
 						<div class="card shadow-sm border-0 rounded-4">
@@ -108,6 +108,7 @@
 								<div
 									class="d-flex flex-wrap justify-content-between align-items-center mb-3">
 									<h4 class="mb-0">
+
 										<i class="text-primary"></i>
 										<s:property value="utente_cercato.nome" />
 										<s:property value="utente_cercato.cognome" />
@@ -144,7 +145,8 @@
 								</div>
 								<!-- Azioni sull'utente -->
 								<div class="d-flex justify-content-end mt-4">
-									<s:form action="EliminaUtente" namespace="/privato/segretario" method="post" theme="simple"
+									<s:form action="EliminaUtente" namespace="/privato/segretario"
+										method="post" theme="simple"
 										onsubmit="return confirm('Eliminare definitivamente questo utente? L\\'operazione non è reversibile.');">
 
 										<s:hidden name="memberId" value="%{utente_cercato.memberId}" />
@@ -164,7 +166,7 @@
 				<div class="alert alert-warning text-center mb-4" role="alert">
 					Nessun utente trovato per il member ID inserito.</div>
 			</s:elseif>
-			<!-- /NUOVO -->
+			
 
 			<!-- Elenco prestiti -->
 			<s:if test="prestiti != null && !prestiti.isEmpty()">
