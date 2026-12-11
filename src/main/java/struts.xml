@@ -108,90 +108,90 @@
 					<param name="operationMode">AUTOMATIC</param>
 				</interceptor-ref>
 			</interceptor-stack>
-			</interceptors>
-			<default-interceptor-ref name="privatoStack" /> <!-- sto dicendo che per questo package di defult devi usare il secureStack -->
+		</interceptors>
+		<default-interceptor-ref name="privatoStack" /> <!-- sto dicendo che per questo package di defult devi usare il secureStack -->
 
 
 
-			<global-results>
-				<result name="login" type="redirect">/ShowLogin</result>
-			</global-results>
+		<global-results>
+			<result name="login" type="redirect">/ShowLogin</result>
+		</global-results>
 
-			<action name="HomePrivato"
-				class="it.unirc.pwm.biblioteca.action.privato.HomePrivato">
-				<result name="success">/WEB-INF/privato/index_privato.jsp</result>
-			</action>
+		<action name="HomePrivato"
+			class="it.unirc.pwm.biblioteca.action.privato.HomePrivato">
+			<result name="success">/WEB-INF/privato/index_privato.jsp</result>
+		</action>
 
-			<action name="MioProfilo"
-				class="it.unirc.pwm.biblioteca.action.privato.MioProfilo">
-				<result name="success">/WEB-INF/privato/mio_profilo.jsp</result>
-			</action>
+		<action name="MioProfilo"
+			class="it.unirc.pwm.biblioteca.action.privato.MioProfilo">
+			<result name="success">/WEB-INF/privato/mio_profilo.jsp</result>
+		</action>
 
-			<action name="Catalogo"
-				class="it.unirc.pwm.biblioteca.action.privato.Catalogo">
-				<result name="success">/WEB-INF/privato/catalogo_privato.jsp</result>
-				<result name="input">/WEB-INF/privato/catalogo_privato.jsp</result>
-			</action>
+		<action name="Catalogo"
+			class="it.unirc.pwm.biblioteca.action.privato.Catalogo">
+			<result name="success">/WEB-INF/privato/catalogo_privato.jsp</result>
+			<result name="input">/WEB-INF/privato/catalogo_privato.jsp</result>
+		</action>
 
-			<action name="PrestitoAction"
-				class="it.unirc.pwm.biblioteca.action.privato.PrestitoAction">
-				<result name="success">/WEB-INF/privato/prestiti.jsp</result>
-			</action>
+		<action name="PrestitoAction"
+			class="it.unirc.pwm.biblioteca.action.privato.PrestitoAction">
+			<result name="success">/WEB-INF/privato/prestiti.jsp</result>
+		</action>
 
-			<action name="RichiediPrestito"
-				class="it.unirc.pwm.biblioteca.action.privato.RichiediPrestito">
-				<result name="success" type="redirectAction">
-					<param name="actionName">PrestitoAction</param>
-					<param name="namespace">/privato</param>
-				</result>
-			</action>
-
-
-			<action name="Recensioni"
-				class="it.unirc.pwm.biblioteca.action.privato.Recensioni">
-				<result name="success">/WEB-INF/privato/recensioni.jsp</result>
-				<result name="error">/WEB-INF/privato/recensioni.jsp</result>
+		<action name="RichiediPrestito"
+			class="it.unirc.pwm.biblioteca.action.privato.RichiediPrestito">
+			<result name="success" type="redirectAction">
+				<param name="actionName">PrestitoAction</param>
+				<param name="namespace">/privato</param>
+			</result>
+		</action>
 
 
-			</action>
-
-			<action name="AggiungiRecensione"
-				class="it.unirc.pwm.biblioteca.action.privato.AggiungiRecensione">
-				<result name="success" type="redirectAction">
-					<param name="actionName">Recensioni</param>
-					<param name="namespace">/privato</param>
-				</result>
-				<result name="input" type="redirectAction">
-					<param name="actionName">Catalogo</param>
-					<param name="namespace">/privato</param>
-				</result>
-				<result name="error" type="redirectAction">
-					<param name="actionName">Catalogo</param>
-					<param name="namespace">/privato</param>
-				</result>
-			</action>
-
-			<action name="EliminaRecensione"
-				class="it.unirc.pwm.biblioteca.action.privato.EliminaRecensione">
-				<result name="success" type="redirectAction">
-					<param name="actionName">Recensioni</param>
-					<param name="namespace">/privato</param>
-				</result>
-				<result name="error" type="redirectAction">
-					<param name="actionName">Recensioni</param>
-					<param name="namespace">/privato</param>
-				</result>
-
-			</action>
+		<action name="Recensioni"
+			class="it.unirc.pwm.biblioteca.action.privato.Recensioni">
+			<result name="success">/WEB-INF/privato/recensioni.jsp</result>
+			<result name="error">/WEB-INF/privato/recensioni.jsp</result>
 
 
-			<action name="Logout"
-				class="it.unirc.pwm.biblioteca.action.privato.Logout">
-				<result name="success" type="redirectAction">
-					<param name="actionName">ShowLogin</param>
-					<param name="namespace">/</param>
-				</result>
-			</action>
+		</action>
+
+		<action name="AggiungiRecensione"
+			class="it.unirc.pwm.biblioteca.action.privato.AggiungiRecensione">
+			<result name="success" type="redirectAction">
+				<param name="actionName">Recensioni</param>
+				<param name="namespace">/privato</param>
+			</result>
+			<result name="input" type="redirectAction">
+				<param name="actionName">Catalogo</param>
+				<param name="namespace">/privato</param>
+			</result>
+			<result name="error" type="redirectAction">
+				<param name="actionName">Catalogo</param>
+				<param name="namespace">/privato</param>
+			</result>
+		</action>
+
+		<action name="EliminaRecensione"
+			class="it.unirc.pwm.biblioteca.action.privato.EliminaRecensione">
+			<result name="success" type="redirectAction">
+				<param name="actionName">Recensioni</param>
+				<param name="namespace">/privato</param>
+			</result>
+			<result name="error" type="redirectAction">
+				<param name="actionName">Recensioni</param>
+				<param name="namespace">/privato</param>
+			</result>
+
+		</action>
+
+
+		<action name="Logout"
+			class="it.unirc.pwm.biblioteca.action.privato.Logout">
+			<result name="success" type="redirectAction">
+				<param name="actionName">ShowLogin</param>
+				<param name="namespace">/</param>
+			</result>
+		</action>
 
 
 	</package>
@@ -367,9 +367,16 @@
 	</package>
 
 
+	<package name="api" extends="json-default" namespace="/api">
+	
+		<!--Action restituisca dati JSON all'app Android anziché una pagina JSP -->
+		<action name="CatalogoJson"
+			class="it.unirc.pwm.biblioteca.action.api.CatalogoJson">
+			<result name="success" type="json">			
+			</result>
+		</action>
 
-
-
+	</package>
 
 
 
