@@ -12,6 +12,7 @@ public interface LibroDAO {
 	public List<Libro> getLibri();
 	public boolean hasPrestitoInCorso(Integer idLibro) ;
 	public List<Libro> cercaLibriByCategoria(Categoria c);
+	public List<Libro> cercaJSON(String titolo, String autore, Integer idCategoria, Integer idLingua);
 	public List<Libro> cerca(String titolo, String autore, Integer idCategoria, Integer idLingua);
 	public boolean salvaLibro(Libro l);
 	public boolean eliminaLibro(Libro l);

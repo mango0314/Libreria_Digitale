@@ -245,6 +245,64 @@ public class LibroDAOImpl implements LibroDAO {
 		}
 	} 
 
+	
+	@Override
+	public List<Libro> cercaJSON(String titolo, String autore, Integer idCategoria, Integer idLingua) {
+
+	    boolean hasTitolo    = titolo != null && !titolo.isBlank();
+	    boolean hasAutore    = autore != null && !autore.isBlank();
+	    boolean hasCategoria = idCategoria != null;
+	    boolean hasLingua    = idLingua != null;
+
+	    // fetch join SEMPRE: carica gli autori insieme al libro
+	    StringBuilder hql = new StringBuilder(
+	            "select distinct l from Libro l left join fetch l.autores a ");
+	    Map<String, Object> params = new HashMap<>();
+
+	    hql.append("where 1=1");
+
+	    if (hasTitolo) {
+	        hql.append(" and lower(l.titolo) like :titolo");
+	        params.put("titolo", "%" + titolo.trim().toLowerCase() + "%");
+	    }
+	    if (hasAutore) {
+	        hql.append(" and (lower(a.nome) like :autore"
+	                + " or lower(a.cognome) like :autore"
+	                + " or lower(concat(a.nome, ' ', a.cognome)) like :autore)");
+	        params.put("autore", "%" + autore.trim().toLowerCase() + "%");
+	    }
+	    if (hasCategoria) {
+	        hql.append(" and l.categoria.id = :idCategoria");
+	        params.put("idCategoria", idCategoria);
+	    }
+	    if (hasLingua) {
+	        hql.append(" and l.lingua.id = :idLingua");
+	        params.put("idLingua", idLingua);
+	    }
+
+	    hql.append(" order by l.titolo");
+
+	    try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+	        Transaction transaction = null;
+	        try {
+	            transaction = session.beginTransaction();
+
+	            var query = session.createQuery(hql.toString(), Libro.class);
+	            params.forEach(query::setParameter);
+	            List<Libro> res = query.getResultList();
+
+	            transaction.commit();
+	            return res;
+
+	        } catch (RuntimeException e) {
+	            if (transaction != null && transaction.isActive()) {
+	                transaction.rollback();
+	            }
+	            e.printStackTrace();
+	            throw e;
+	        }
+	    }
+	}
 
 	// Ricerca unificata con filtro categoria opzionale
 	public List<Libro> getBySearchWithFilter(String searchTerm, String nomeCategoria) {
