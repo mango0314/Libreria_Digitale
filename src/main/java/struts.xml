@@ -368,11 +368,14 @@
 
 
 	<package name="api" extends="json-default" namespace="/api">
-	
-		<!--Action restituisca dati JSON all'app Android anziché una pagina JSP -->
+
 		<action name="CatalogoJson"
 			class="it.unirc.pwm.biblioteca.action.api.CatalogoJson">
-			<result name="success" type="json">			
+			<result name="success" type="json">
+				<param name="root">result</param>
+			</result>
+			<result name="error" type="json">
+				<param name="root">actionErrors</param>
 			</result>
 		</action>
 
