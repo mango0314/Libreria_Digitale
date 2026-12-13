@@ -26,10 +26,7 @@ public class EliminaLibro extends ActionSupport implements UserAware {
     @Override
     public String execute() {
 
-        if (utente == null || !utente.isSegretario()) {
-            addActionError("Non hai i permessi per eliminare un libro.");
-            return ERROR;
-        }
+        
 
         if (idLibro == null) {
             addActionError("Libro non selezionato.");

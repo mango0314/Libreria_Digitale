@@ -31,7 +31,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
 
     private Libro libro;
 
-    // Date ricevute come stringa dalla JSP
     private String dataPubblicazione;
     private String nuovoAutoreDataNascita;
 
@@ -44,53 +43,59 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
     private String nuovoAutoreCognome;
     private String nuovoAutoreBiografia;
 
+    // Risultati delle conversioni, calcolati in validate()
+    private Date dataPubblicazioneSql;
+    private Date dataNascitaSql;
+    private boolean nuovoAutorePresente;
+
     @Override
     public void setUtente(Utente utente) {
         this.utente = utente;
     }
 
     @Override
-    public String execute() {
+    public void validate() {
 
-        // Conversione della data di pubblicazione
-        Date dataPubblicazioneSql = null;
-
-        try {
-            if (dataPubblicazione != null && !dataPubblicazione.isBlank()) {
-                LocalDate dataPubblicazioneLocal =
-                        LocalDate.parse(dataPubblicazione);
-
+        // Formato della data di pubblicazione
+        if (dataPubblicazione != null && !dataPubblicazione.isBlank()) {
+            try {
                 dataPubblicazioneSql =
-                        Date.valueOf(dataPubblicazioneLocal);
+                        Date.valueOf(LocalDate.parse(dataPubblicazione));
+            } catch (DateTimeParseException e) {
+                addFieldError("dataPubblicazione",
+                        "Inserisci una data di pubblicazione valida.");
             }
-
-        } catch (DateTimeParseException e) {
-            addFieldError("dataPubblicazione",
-                    "Inserisci una data di pubblicazione valida.");
         }
 
-        // Conversione della data di nascita del nuovo autore, se presente
-        Date dataNascitaSql = null;
+        // Coerenza del blocco nuovo autore: nome e cognome insieme
+        boolean nomePresente = nuovoAutoreNome != null
+                && !nuovoAutoreNome.trim().isEmpty();
+        boolean cognomePresente = nuovoAutoreCognome != null
+                && !nuovoAutoreCognome.trim().isEmpty();
 
-        try {
-            if (nuovoAutoreDataNascita != null
-                    && !nuovoAutoreDataNascita.isBlank()) {
+        nuovoAutorePresente = nomePresente && cognomePresente;
 
-                LocalDate dataNascitaLocal =
-                        LocalDate.parse(nuovoAutoreDataNascita);
+        if (nomePresente != cognomePresente) {
+            addFieldError("nuovoAutoreNome",
+                    "Per il nuovo autore inserisci sia nome sia cognome.");
+        }
 
-                dataNascitaSql = Date.valueOf(dataNascitaLocal);
+        // Formato della data di nascita, solo se il nuovo autore è compilato
+        if (nuovoAutorePresente
+                && nuovoAutoreDataNascita != null
+                && !nuovoAutoreDataNascita.isBlank()) {
+            try {
+                dataNascitaSql =
+                        Date.valueOf(LocalDate.parse(nuovoAutoreDataNascita));
+            } catch (DateTimeParseException e) {
+                addFieldError("nuovoAutoreDataNascita",
+                        "Inserisci una data di nascita valida.");
             }
-
-        } catch (DateTimeParseException e) {
-            addFieldError("nuovoAutoreDataNascita",
-                    "Inserisci una data di nascita valida.");
         }
+    }
 
-        // Se la data di pubblicazione non è valida, non proseguire
-        if (hasFieldErrors()) {
-            return INPUT;
-        }
+    @Override
+    public String execute() {
 
         // ISBN duplicato
         Libro libroEsistente = LibroDAOFactory.getDAO()
@@ -130,7 +135,7 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
         libro.setLingua(lingua);
         libro.setEditore(editore);
 
-        // Assegna la data convertita al POJO
+        // Data già convertita in validate()
         libro.setDataPubblicazione(dataPubblicazioneSql);
 
         // Disponibilità iniziale
@@ -152,12 +157,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
             }
         }
 
-        boolean nuovoAutorePresente =
-                nuovoAutoreNome != null
-                && !nuovoAutoreNome.trim().isEmpty()
-                && nuovoAutoreCognome != null
-                && !nuovoAutoreCognome.trim().isEmpty();
-
         // Nuovo autore, se inserito
         if (nuovoAutorePresente) {
 
@@ -178,7 +177,7 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
                 autore.setCognome(nuovoAutoreCognome.trim());
                 autore.setBiografia(nuovoAutoreBiografia);
 
-                // Assegna la data di nascita convertita
+                // Data di nascita già convertita in validate()
                 autore.setDataNascita(dataNascitaSql);
 
                 boolean autoreSalvato = AutoreDAOFactory.getDAO()
@@ -210,6 +209,7 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
     }
 
     // Getter e setter
+
     public Libro getLibro() {
         return libro;
     }
