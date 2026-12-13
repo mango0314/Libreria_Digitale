@@ -88,58 +88,58 @@
 							<s:form action="Registrazione" method="post" theme="simple">
 
 								<div class="mb-3">
-									<label for="utente.nome" class="form-label">Nome *</label>
-									<s:textfield name="utente.nome" id="utente.nome"
+									<label for="nome" class="form-label">Nome *</label>
+									<s:textfield name="nome" id="nome"
 										cssClass="form-control" maxlength="255" />
-									<s:fielderror fieldName="utente.nome"
+									<s:fielderror fieldName="nome"
 										cssClass="text-danger small" />
 								</div>
 
 								<div class="mb-3">
-									<label for="utente.cognome" class="form-label">Cognome
+									<label for="cognome" class="form-label">Cognome
 										*</label>
-									<s:textfield name="utente.cognome" id="utente.cognome"
+									<s:textfield name="cognome" id="cognome"
 										cssClass="form-control" maxlength="255" />
-									<s:fielderror fieldName="utente.cognome"
+									<s:fielderror fieldName="cognome"
 										cssClass="text-danger small" />
 								</div>
 
 								<div class="mb-3">
-									<label for="utente.dataNascita" class="form-label">Data
+									<label for="dataNascita" class="form-label">Data
 										di nascita *</label>
-									<s:textfield name="utente.dataNascita" id="utente.dataNascita"
+									<s:textfield name="dataNascita" id="dataNascita"
 										cssClass="form-control" placeholder="gg/mm/aaaa"
 										oninput="formatDate(this)" />
-									<s:fielderror fieldName="utente.dataNascita"
+									<s:fielderror fieldName="dataNascita"
 										cssClass="text-danger small" />
 								</div>
 
 								<div class="mb-3">
-									<label for="utente.telefono" class="form-label">Telefono
-										*</label>
-									<s:textfield name="utente.telefono" id="utente.telefono"
+									<label for="telefono" class="form-label">Telefono
+										</label>
+									<s:textfield name="telefono" id="telefono"
 										cssClass="form-control" maxlength="30"
 										placeholder="333 1234567" inputmode="tel" />
-									<s:fielderror fieldName="utente.telefono"
+									<s:fielderror fieldName="telefono"
 										cssClass="text-danger small" />
 								</div>
 
 								<div class="mb-3">
-									<label for="utente.email" class="form-label">Email *</label>
-									<s:textfield name="utente.email" id="utente.email"
+									<label for="email" class="form-label">Email *</label>
+									<s:textfield name="email" id="email"
 										cssClass="form-control" maxlength="255" />
-									<s:fielderror fieldName="utente.email"
+									<s:fielderror fieldName="email"
 										cssClass="text-danger small" />
 								</div>
 
 								<div class="mb-3">
-									<label for="utente.password" class="form-label">Password
+									<label for="password" class="form-label">Password
 										*</label>
-									<s:password name="utente.password" id="utente.password"
+									<s:password name="password" id="password"
 										cssClass="form-control" maxlength="255" />
-									<small class="text-muted">Minimo 6 caratteri, con
+									<small class="text-muted">Minimo 8 caratteri, con
 										maiuscola, minuscola e numero</small>
-									<s:fielderror fieldName="utente.password"
+									<s:fielderror fieldName="password"
 										cssClass="text-danger small" />
 								</div>
 

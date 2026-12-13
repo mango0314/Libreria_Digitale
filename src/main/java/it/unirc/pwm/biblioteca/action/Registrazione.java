@@ -3,18 +3,24 @@ package it.unirc.pwm.biblioteca.action;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.struts2.ActionSupport;
+import org.apache.struts2.ModelDriven;
 
 import it.unirc.pwm.biblioteca.pojo.utente.Utente;
 import it.unirc.pwm.biblioteca.pojo.utente.UtenteDAOFactory;
 
-public class Registrazione extends ActionSupport {
+public class Registrazione extends ActionSupport implements ModelDriven<Utente> {
 
     private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = LogManager.getLogger(Registrazione.class);
 
-    private Utente utente;
+    private Utente utente= new Utente();
     private String passwordConferma;
     private String memberId;
+    
+    @Override
+	public Utente getModel() {
+		return utente;
+	}
 
     @Override
     public String execute() {
@@ -73,7 +79,7 @@ public class Registrazione extends ActionSupport {
 
             if (emailGiaPresente) {
                 LOGGER.warn("Email già registrata: {}", email);
-                addFieldError("utente.email", getText("utente.email.duplicate"));
+                addFieldError("email", getText("email.duplicate"));
                 return INPUT;
             }
 
@@ -127,4 +133,6 @@ public class Registrazione extends ActionSupport {
     public void setMemberId(String memberId) {
         this.memberId = memberId;
     }
+
+	
 }

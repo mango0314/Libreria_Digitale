@@ -5,7 +5,7 @@
 
 <validators>
 
-	<field name="utente.nome">
+	<field name="nome">
 		<field-validator type="requiredstring">
 			<message>Il nome è obbligatorio.</message>
 		</field-validator>
@@ -24,7 +24,7 @@
 		</field-validator>
 	</field>
 
-	<field name="utente.cognome">
+	<field name="cognome">
 		<field-validator type="requiredstring">
 			<message>Il cognome è obbligatorio.</message>
 		</field-validator>
@@ -44,12 +44,12 @@
 	</field>
 
 
-	<field name="utente.dataNascita">
+	<field name="dataNascita">
 		<field-validator type="required">
-			<message key="utente.dataNascita.required" />
+			<message key="dataNascita.required" />
 		</field-validator>
 		<field-validator type="conversion">
-			<message key="utente.dataNascita.conversion" />
+			<message key="dataNascita.conversion" />
 		</field-validator>
 	</field>
 
@@ -71,21 +71,21 @@
 		</field-validator>
 	</field>
 
-	<field name="utente.email">
+	<field name="email">
 		<field-validator type="requiredstring">
-			<message key="utente.email.required" />
+			<message key="email.required" />
 		</field-validator>
 		<field-validator type="email">
-			<message key="utente.email.invalid" />
+			<message key="email.invalid" />
 		</field-validator>
 	</field>
 
-	<field name="utente.password">
+	<field name="password">
 		<field-validator type="requiredstring">
-			<message key="utente.password.required" />
+			<message key="password.required" />
 		</field-validator>
 		<field-validator type="passwordstrenght">
-			<message key="utente.password.invalid" />
+			<message key="password.invalid" />
 		</field-validator>
 	</field>
 
@@ -101,5 +101,11 @@
 			<message key="passwordConferma.match" />
 		</field-validator>
 	</field>
+	
+	<!-- validator per ogni Non Field Validator -->
+    <validator type="expression"> <!--  E' un non field Validators, cioè coinvolge campi diversi -->
+        <param name="expression"> nome == null || password == null || nome.trim().isEmpty() || nome != password</param> <!-- E' un'espressione booleana OGNL-->
+        <message>Nome e password devono essere differenti.</message>
+    </validator>
 
 </validators>
