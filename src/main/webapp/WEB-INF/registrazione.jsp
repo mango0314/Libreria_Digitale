@@ -43,8 +43,8 @@
 					</div>
 					<div class="divider-custom-line"></div>
 				</div>
-				<p class="masthead-subheading font-weight-light mb-0">Crea il tuo
-					account per accedere alla biblioteca</p>
+				<p class="masthead-subheading font-weight-light mb-0">Crea il
+					tuo account per accedere alla biblioteca</p>
 			</div>
 		</header>
 
@@ -73,8 +73,8 @@
 									<div class="alert alert-danger alert-dismissible fade show"
 										role="alert">
 										<s:actionerror />
-										<button type="button" class="btn-close" data-bs-dismiss="alert"
-											aria-label="Close"></button>
+										<button type="button" class="btn-close"
+											data-bs-dismiss="alert" aria-label="Close"></button>
 									</div>
 								</s:if>
 
@@ -82,8 +82,8 @@
 									<div class="alert alert-danger alert-dismissible fade show"
 										role="alert">
 										<s:fielderror />
-										<button type="button" class="btn-close" data-bs-dismiss="alert"
-											aria-label="Close"></button>
+										<button type="button" class="btn-close"
+											data-bs-dismiss="alert" aria-label="Close"></button>
 									</div>
 								</s:if>
 
@@ -93,36 +93,34 @@
 										role="alert">
 										<s:actionmessage />
 										<br /> <a href="RichiediLogin">Accedi ora</a>
-										<button type="button" class="btn-close" data-bs-dismiss="alert"
-											aria-label="Close"></button>
+										<button type="button" class="btn-close"
+											data-bs-dismiss="alert" aria-label="Close"></button>
 									</div>
 								</s:if>
 
 								<!-- Form di registrazione -->
 								<s:form action="Registrazione" method="post" theme="simple">
 									<div class="mb-3">
-										<label for="nome" class="form-label">
-											<s:text name="label.nome" /> *
+										<label for="nome" class="form-label"> <s:text
+												name="label.nome" /> *
 										</label>
-										<s:textfield name="nome" id="nome"
-											cssClass="form-control" maxlength="255" />
-										<s:fielderror fieldName="nome"
-											cssClass="text-danger small" />
+										<s:textfield name="nome" id="nome" cssClass="form-control"
+											maxlength="255" />
+										<s:fielderror fieldName="nome" cssClass="text-danger small" />
 									</div>
 
 									<div class="mb-3">
-										<label for="cognome" class="form-label">
-											<s:text name="label.cognome" /> *
+										<label for="cognome" class="form-label"> <s:text
+												name="label.cognome" /> *
 										</label>
 										<s:textfield name="cognome" id="cognome"
 											cssClass="form-control" maxlength="255" />
-										<s:fielderror fieldName="cognome"
-											cssClass="text-danger small" />
+										<s:fielderror fieldName="cognome" cssClass="text-danger small" />
 									</div>
 
 									<div class="mb-3">
-										<label for="dataNascita" class="form-label">
-											<s:text name="label.dataNascita" /> *
+										<label for="dataNascita" class="form-label"> <s:text
+												name="label.dataNascita" /> *
 										</label>
 										<s:textfield name="dataNascita" id="dataNascita"
 											cssClass="form-control" placeholder="gg/mm/aaaa"
@@ -132,8 +130,8 @@
 									</div>
 
 									<div class="mb-3">
-										<label for="telefono" class="form-label">
-											<s:text name="label.telefono" /> *
+										<label for="telefono" class="form-label"> <s:text
+												name="label.telefono" /> *
 										</label>
 										<s:textfield name="telefono" id="telefono"
 											cssClass="form-control" maxlength="30"
@@ -143,30 +141,28 @@
 									</div>
 
 									<div class="mb-3">
-										<label for="email" class="form-label">
-											<s:text name="label.email" /> *
+										<label for="email" class="form-label"> <s:text
+												name="label.email" /> *
 										</label>
-										<s:textfield name="email" id="email"
-											cssClass="form-control" maxlength="255" />
-										<s:fielderror fieldName="email"
-											cssClass="text-danger small" />
+										<s:textfield name="email" id="email" cssClass="form-control"
+											maxlength="255" />
+										<s:fielderror fieldName="email" cssClass="text-danger small" />
 									</div>
 
 									<div class="mb-3">
-										<label for="password" class="form-label">
-											<s:text name="label.password" /> *
+										<label for="password" class="form-label"> <s:text
+												name="label.password" /> *
 										</label>
 										<s:password name="password" id="password"
 											cssClass="form-control" maxlength="255" />
-										<small class="text-muted">Minimo 6 caratteri, con
-											maiuscola, minuscola e numero</small>
+										<small class="text-muted"><s:text name="password.hint" /></small>
 										<s:fielderror fieldName="password"
 											cssClass="text-danger small" />
 									</div>
 
 									<div class="mb-3">
-										<label for="passwordConferma" class="form-label">
-											<s:text name="label.passwordConferma" /> *
+										<label for="passwordConferma" class="form-label"> <s:text
+												name="label.passwordConferma" /> *
 										</label>
 										<s:password name="passwordConferma" id="passwordConferma"
 											cssClass="form-control" maxlength="255" />
@@ -175,13 +171,15 @@
 									</div>
 
 									<div class="d-grid gap-2 mb-3">
-										<s:submit key="title.registration" cssClass="btn btn-primary btn-lg" />
+										<button type="submit" class="btn btn-primary btn-lg">
+											<s:text name="label.registration" />
+										</button>
 									</div>
 
 									<p class="text-center text-muted">
-										Hai già un account?
+										<s:text name="label.haiGiaAccount" />
 										<s:a action="ShowLogin" cssClass="text-decoration-none">
-											Accedi qui
+											<s:text name="label.accediQui" />
 										</s:a>
 									</p>
 								</s:form>

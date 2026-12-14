@@ -1,7 +1,6 @@
-<%@ taglib prefix="s" uri="/struts-tags" %>
+<%@ taglib prefix="s" uri="/struts-tags"%>
 <nav
 	class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top"
-	
 	id="mainNav">
 	<div class="container">
 		<a class="navbar-brand" href="#page-top">Home</a>
@@ -27,12 +26,13 @@
 					class="nav-link py-3 px-0 px-lg-3 rounded"
 					href="<s:url action='ChiSiamo' namespace='/' includeParams='none'/>">
 						Chi siamo </a></li>
-						
+
 				<li class="nav-item mx-0 mx-lg-1"><a
-					class="nav-link py-3 px-0 px-lg-3 rounded" 
+					class="nav-link py-3 px-0 px-lg-3 rounded"
 					href="<s:url action='ShowLogin' namespace='/' includeParams='none'/>">
 						Accedi </a></li>
-				
+
+
 
 			</ul>
 		</div>

@@ -24,13 +24,12 @@
 			<result type="redirectAction">Home</result>
 		</action>
 
-		<action name="Home" class="it.unirc.pwm.biblioteca.action.Home">
-			<result name="success">/WEB-INF/index.jsp</result>
+		<action name="Home" >
+			<result>/WEB-INF/index.jsp</result>
 		</action>
 
-		<action name="ChiSiamo"
-			class="it.unirc.pwm.biblioteca.action.ChiSiamo">
-			<result name="success">/WEB-INF/chisiamo.jsp</result>
+		<action name="ChiSiamo">
+			<result>/WEB-INF/chisiamo.jsp</result>
 		</action>
 
 
@@ -54,10 +53,10 @@
 	</package>
 
 	<package name="login" extends="struts-default" namespace="/">
+			
 
-		<action name="ShowLogin"
-			class="it.unirc.pwm.biblioteca.action.ShowLogin">
-			<result name="success">/WEB-INF/login.jsp</result>
+		<action name="ShowLogin">
+			<result>/WEB-INF/login.jsp</result>
 		</action>
 
 		<action name="Login"
@@ -69,13 +68,13 @@
 			<result name="input">/WEB-INF/login.jsp</result>
 		</action>
 
-		<action name="ShowRegistrazione"
-			class="it.unirc.pwm.biblioteca.action.ShowRegistrazione">
-			<result name="success">/WEB-INF/registrazione.jsp</result>
+		<action name="ShowRegistrazione">
+			<result>/WEB-INF/registrazione.jsp</result>
 		</action>
 
 		<action name="Registrazione"
 			class="it.unirc.pwm.biblioteca.action.Registrazione">
+			<interceptor-ref name="defaultStack" />
 			<result name="success" type="redirectAction">
 				<param name="actionName">ShowLogin</param>
 				<param name="namespace">/</param>
