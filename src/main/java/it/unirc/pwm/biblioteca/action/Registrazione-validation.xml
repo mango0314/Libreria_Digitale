@@ -7,42 +7,31 @@
 
 	<field name="nome">
 		<field-validator type="requiredstring">
-			<message>Il nome è obbligatorio.</message>
+			<message key="nome.required" />
 		</field-validator>
-
 		<field-validator type="regex">
-			<param name="regex">
-				^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$
-			</param>
-			<message>Il nome può contenere solo lettere, spazi, apostrofi e
-				trattini.</message>
+			<param name="regex"><![CDATA[^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$]]></param>
+			<message key="nome.invalid" />
 		</field-validator>
-
 		<field-validator type="stringlength">
 			<param name="maxLength">255</param>
-			<message>Il nome non può superare 255 caratteri.</message>
+			<message key="nome.maxlength" />
 		</field-validator>
 	</field>
 
 	<field name="cognome">
 		<field-validator type="requiredstring">
-			<message>Il cognome è obbligatorio.</message>
+			<message key="cognome.required" />
 		</field-validator>
-
 		<field-validator type="regex">
-			<param name="regex">
-				^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$
-			</param>
-			<message>Il cognome può contenere solo lettere, spazi, apostrofi e
-				trattini.</message>
+			<param name="regex"><![CDATA[^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$]]></param>
+			<message key="cognome.invalid" />
 		</field-validator>
-
 		<field-validator type="stringlength">
 			<param name="maxLength">255</param>
-			<message>Il cognome non può superare 255 caratteri.</message>
+			<message key="cognome.maxlength" />
 		</field-validator>
 	</field>
-
 
 	<field name="dataNascita">
 		<field-validator type="required">
@@ -53,21 +42,17 @@
 		</field-validator>
 	</field>
 
-	<field name="utente.telefono">
+	<field name="telefono">
 		<field-validator type="requiredstring">
-			<message>Il telefono è obbligatorio.</message>
+			<message key="telefono.required" />
 		</field-validator>
-
 		<field-validator type="regex">
-			<param name="regex">
-				^(?:\+39)?\s?(?:3\d{2}|0\d{1,4})[\s.-]?\d{5,10}$
-			</param>
-			<message>Inserisci un numero di telefono italiano valido.</message>
+			<param name="regex"><![CDATA[^(?:\+39)?\s?(?:3\d{2}|0\d{1,4})[\s.-]?\d{5,10}$]]></param>
+			<message key="telefono.invalid" />
 		</field-validator>
-
 		<field-validator type="stringlength">
 			<param name="maxLength">30</param>
-			<message>Il telefono non può superare 30 caratteri.</message>
+			<message key="telefono.maxlength" />
 		</field-validator>
 	</field>
 
@@ -94,18 +79,14 @@
 			<message key="passwordConferma.required" />
 		</field-validator>
 		<field-validator type="fieldexpression">
-			<param name="expression">
-				utente != null &amp;&amp; utente.password != null &amp;&amp;
-				utente.password.equals(passwordConferma)
-			</param>
+			<param name="expression"><![CDATA[utente != null && utente.password != null && utente.password.equals(passwordConferma)]]></param>
 			<message key="passwordConferma.match" />
 		</field-validator>
 	</field>
-	
-	<!-- validator per ogni Non Field Validator -->
-    <validator type="expression"> <!--  E' un non field Validators, cioè coinvolge campi diversi -->
-        <param name="expression"> nome == null || password == null || nome.trim().isEmpty() || nome != password</param> <!-- E' un'espressione booleana OGNL-->
-        <message>Nome e password devono essere differenti.</message>
-    </validator>
+
+	<validator type="expression">
+		<param name="expression"><![CDATA[nome == null || password == null || nome.trim().isEmpty() || nome != password]]></param>
+		<message key="nome.password.different" />
+	</validator>
 
 </validators>

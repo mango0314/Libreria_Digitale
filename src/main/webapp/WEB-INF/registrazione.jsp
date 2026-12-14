@@ -24,159 +24,179 @@
 <!-- Core theme CSS (includes Bootstrap)-->
 <link href="css/styles.css" rel="stylesheet" />
 </head>
-
 <body id="page-top">
 	<!-- Navigation-->
 	<%@ include file="/WEB-INF/frame_navigation.jsp"%>
 
-	<!-- Masthead-->
-	<header class="masthead bg-primary text-white text-center"
-		style="margin-top: 80px; padding-top: 40px; padding-bottom: 40px;">
-		<div class="container">
-			<h1 class="masthead-heading text-uppercase mb-0">Registrati</h1>
-			<div class="divider-custom divider-light">
-				<div class="divider-custom-line"></div>
-				<div class="divider-custom-icon">
-					<i class="fas fa-user-plus"></i>
+	<s:i18n name="it.unirc.pwm.biblioteca.action.Registrazione">
+		<!-- Masthead-->
+		<header class="masthead bg-primary text-white text-center"
+			style="margin-top: 80px; padding-top: 40px; padding-bottom: 40px;">
+			<div class="container">
+				<h1 class="masthead-heading text-uppercase mb-0">
+					<s:text name="title.registration" />
+				</h1>
+				<div class="divider-custom divider-light">
+					<div class="divider-custom-line"></div>
+					<div class="divider-custom-icon">
+						<i class="fas fa-user-plus"></i>
+					</div>
+					<div class="divider-custom-line"></div>
 				</div>
-				<div class="divider-custom-line"></div>
+				<p class="masthead-subheading font-weight-light mb-0">Crea il tuo
+					account per accedere alla biblioteca</p>
 			</div>
-			<p class="masthead-subheading font-weight-light mb-0">Crea il tuo
-				account per accedere alla biblioteca</p>
-		</div>
-	</header>
+		</header>
 
-	<!-- Registrazione Section-->
-	<section class="page-section" id="registrazione">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-6 col-md-8">
-					<div class="card shadow-lg">
-						<div class="card-body p-5">
+		<!-- Registrazione Section-->
+		<section class="page-section" id="registrazione">
+			<div class="container">
+				<div class="row justify-content-center">
+					<div class="col-lg-6 col-md-8">
+						<div class="card shadow-lg">
+							<div class="card-body p-5">
 
-							<!-- Messaggi di errore -->
-							<s:if test="hasActionErrors()">
-								<div class="alert alert-danger alert-dismissible fade show"
-									role="alert">
-									<s:actionerror />
-									<button type="button" class="btn-close" data-bs-dismiss="alert"
-										aria-label="Close"></button>
-								</div>
-							</s:if>
-
-							<s:if test="hasFieldErrors()">
-								<div class="alert alert-danger alert-dismissible fade show"
-									role="alert">
-									<s:fielderror />
-									<button type="button" class="btn-close" data-bs-dismiss="alert"
-										aria-label="Close"></button>
-								</div>
-							</s:if>
-
-							<!-- Messaggio di successo -->
-							<s:if test="hasActionMessages()">
-								<div class="alert alert-success alert-dismissible fade show"
-									role="alert">
-									<s:actionmessage />
-									<br /> <a href="RichiediLogin">Accedi ora</a>
-									<button type="button" class="btn-close" data-bs-dismiss="alert"
-										aria-label="Close"></button>
-								</div>
-							</s:if>
-
-							<!-- Form di registrazione -->
-							<s:form action="Registrazione" method="post" theme="simple">
-
-								<div class="mb-3">
-									<label for="nome" class="form-label">Nome *</label>
-									<s:textfield name="nome" id="nome"
-										cssClass="form-control" maxlength="255" />
-									<s:fielderror fieldName="nome"
-										cssClass="text-danger small" />
+								<!-- Selettore lingua IT / EN -->
+								<div class="d-flex justify-content-end gap-2 mb-3">
+									<s:url var="urlIt" action="ShowRegistrazione">
+										<s:param name="request_locale">it</s:param>
+									</s:url>
+									<s:url var="urlEn" action="ShowRegistrazione">
+										<s:param name="request_locale">en</s:param>
+									</s:url>
+									<a href="${urlIt}" class="btn btn-sm btn-outline-secondary">IT</a>
+									<a href="${urlEn}" class="btn btn-sm btn-outline-secondary">EN</a>
 								</div>
 
-								<div class="mb-3">
-									<label for="cognome" class="form-label">Cognome
-										*</label>
-									<s:textfield name="cognome" id="cognome"
-										cssClass="form-control" maxlength="255" />
-									<s:fielderror fieldName="cognome"
-										cssClass="text-danger small" />
-								</div>
+								<!-- Messaggi di errore -->
+								<s:if test="hasActionErrors()">
+									<div class="alert alert-danger alert-dismissible fade show"
+										role="alert">
+										<s:actionerror />
+										<button type="button" class="btn-close" data-bs-dismiss="alert"
+											aria-label="Close"></button>
+									</div>
+								</s:if>
 
-								<div class="mb-3">
-									<label for="dataNascita" class="form-label">Data
-										di nascita *</label>
-									<s:textfield name="dataNascita" id="dataNascita"
-										cssClass="form-control" placeholder="gg/mm/aaaa"
-										oninput="formatDate(this)" />
-									<s:fielderror fieldName="dataNascita"
-										cssClass="text-danger small" />
-								</div>
+								<s:if test="hasFieldErrors()">
+									<div class="alert alert-danger alert-dismissible fade show"
+										role="alert">
+										<s:fielderror />
+										<button type="button" class="btn-close" data-bs-dismiss="alert"
+											aria-label="Close"></button>
+									</div>
+								</s:if>
 
-								<div class="mb-3">
-									<label for="telefono" class="form-label">Telefono
+								<!-- Messaggio di successo -->
+								<s:if test="hasActionMessages()">
+									<div class="alert alert-success alert-dismissible fade show"
+										role="alert">
+										<s:actionmessage />
+										<br /> <a href="RichiediLogin">Accedi ora</a>
+										<button type="button" class="btn-close" data-bs-dismiss="alert"
+											aria-label="Close"></button>
+									</div>
+								</s:if>
+
+								<!-- Form di registrazione -->
+								<s:form action="Registrazione" method="post" theme="simple">
+									<div class="mb-3">
+										<label for="nome" class="form-label">
+											<s:text name="label.nome" /> *
 										</label>
-									<s:textfield name="telefono" id="telefono"
-										cssClass="form-control" maxlength="30"
-										placeholder="333 1234567" inputmode="tel" />
-									<s:fielderror fieldName="telefono"
-										cssClass="text-danger small" />
-								</div>
+										<s:textfield name="nome" id="nome"
+											cssClass="form-control" maxlength="255" />
+										<s:fielderror fieldName="nome"
+											cssClass="text-danger small" />
+									</div>
 
-								<div class="mb-3">
-									<label for="email" class="form-label">Email *</label>
-									<s:textfield name="email" id="email"
-										cssClass="form-control" maxlength="255" />
-									<s:fielderror fieldName="email"
-										cssClass="text-danger small" />
-								</div>
+									<div class="mb-3">
+										<label for="cognome" class="form-label">
+											<s:text name="label.cognome" /> *
+										</label>
+										<s:textfield name="cognome" id="cognome"
+											cssClass="form-control" maxlength="255" />
+										<s:fielderror fieldName="cognome"
+											cssClass="text-danger small" />
+									</div>
 
-								<div class="mb-3">
-									<label for="password" class="form-label">Password
-										*</label>
-									<s:password name="password" id="password"
-										cssClass="form-control" maxlength="255" />
-									<small class="text-muted">Minimo 8 caratteri, con
-										maiuscola, minuscola e numero</small>
-									<s:fielderror fieldName="password"
-										cssClass="text-danger small" />
-								</div>
+									<div class="mb-3">
+										<label for="dataNascita" class="form-label">
+											<s:text name="label.dataNascita" /> *
+										</label>
+										<s:textfield name="dataNascita" id="dataNascita"
+											cssClass="form-control" placeholder="gg/mm/aaaa"
+											oninput="formatDate(this)" />
+										<s:fielderror fieldName="dataNascita"
+											cssClass="text-danger small" />
+									</div>
 
-								<div class="mb-3">
-									<label for="passwordConferma" class="form-label">Conferma
-										Password *</label>
-									<s:password name="passwordConferma" id="passwordConferma"
-										cssClass="form-control" maxlength="255" />
-									<s:fielderror fieldName="passwordConferma"
-										cssClass="text-danger small" />
-								</div>
+									<div class="mb-3">
+										<label for="telefono" class="form-label">
+											<s:text name="label.telefono" /> *
+										</label>
+										<s:textfield name="telefono" id="telefono"
+											cssClass="form-control" maxlength="30"
+											placeholder="333 1234567" inputmode="tel" />
+										<s:fielderror fieldName="telefono"
+											cssClass="text-danger small" />
+									</div>
 
-								<div class="d-grid gap-2 mb-3">
-									<s:submit value="Registrati" cssClass="btn btn-primary btn-lg" />
-								</div>
+									<div class="mb-3">
+										<label for="email" class="form-label">
+											<s:text name="label.email" /> *
+										</label>
+										<s:textfield name="email" id="email"
+											cssClass="form-control" maxlength="255" />
+										<s:fielderror fieldName="email"
+											cssClass="text-danger small" />
+									</div>
 
-								<p class="text-center text-muted">
-									Hai già un account?
-									<s:a action="ShowLogin" cssClass="text-decoration-none">
-                                    Accedi qui
-                                </s:a>
-								</p>
+									<div class="mb-3">
+										<label for="password" class="form-label">
+											<s:text name="label.password" /> *
+										</label>
+										<s:password name="password" id="password"
+											cssClass="form-control" maxlength="255" />
+										<small class="text-muted">Minimo 6 caratteri, con
+											maiuscola, minuscola e numero</small>
+										<s:fielderror fieldName="password"
+											cssClass="text-danger small" />
+									</div>
 
-							</s:form>
+									<div class="mb-3">
+										<label for="passwordConferma" class="form-label">
+											<s:text name="label.passwordConferma" /> *
+										</label>
+										<s:password name="passwordConferma" id="passwordConferma"
+											cssClass="form-control" maxlength="255" />
+										<s:fielderror fieldName="passwordConferma"
+											cssClass="text-danger small" />
+									</div>
 
+									<div class="d-grid gap-2 mb-3">
+										<s:submit key="title.registration" cssClass="btn btn-primary btn-lg" />
+									</div>
+
+									<p class="text-center text-muted">
+										Hai già un account?
+										<s:a action="ShowLogin" cssClass="text-decoration-none">
+											Accedi qui
+										</s:a>
+									</p>
+								</s:form>
+
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
+		</section>
+	</s:i18n>
 
 	<%@ include file="/WEB-INF/footer.html"%>
-
 	<!-- Bootstrap core JS-->
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 </html>
