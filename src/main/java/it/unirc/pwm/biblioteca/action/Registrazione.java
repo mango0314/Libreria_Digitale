@@ -10,129 +10,130 @@ import it.unirc.pwm.biblioteca.pojo.utente.UtenteDAOFactory;
 
 public class Registrazione extends ActionSupport implements ModelDriven<Utente> {
 
-    private static final long serialVersionUID = 1L;
-    private static final Logger LOGGER = LogManager.getLogger(Registrazione.class);
+	private static final long serialVersionUID = 1L;
+	private static final Logger LOGGER = LogManager.getLogger(Registrazione.class);
 
-    private Utente utente= new Utente();
-    private String passwordConferma;
-    private String memberId;
-    
-    @Override
+	private Utente utente= new Utente();
+	private String passwordConferma;
+	private String memberId;
+
+	@Override
 	public Utente getModel() {
 		return utente;
 	}
 
-    @Override
-    public String execute() {
 
-        LOGGER.info("=== INIZIO REGISTRAZIONE ===");
+	@Override
+	public String execute() {
 
-        if (utente == null) {
-            LOGGER.warn("Oggetto utente nullo: Struts non ha popolato il model.");
-            addActionError(getText("registration.error"));
-            return INPUT;
-        }
+		LOGGER.info("=== INIZIO REGISTRAZIONE ===");
 
-        String email = utente.getEmail() == null
-                ? null
-                : utente.getEmail().trim().toLowerCase();
+		if (utente == null) {
+			LOGGER.warn("Oggetto utente nullo: Struts non ha popolato il model.");
+			addActionError(getText("registration.error"));
+			return INPUT;
+		}
 
-        String password = utente.getPassword();
+		String email = utente.getEmail() == null
+				? null
+						: utente.getEmail().trim().toLowerCase();
 
-        LOGGER.info("Dati ricevuti:");
-        LOGGER.info("Nome: {}", utente.getNome());
-        LOGGER.info("Cognome: {}", utente.getCognome());
-        LOGGER.info("Data nascita: {}", utente.getDataNascita());
-        LOGGER.info("Telefono: {}", utente.getTelefono());
-        LOGGER.info("Email: {}", email);
-        LOGGER.info("Password presente: {}", password != null && !password.isEmpty());
-        LOGGER.info("Conferma password presente: {}",
-                passwordConferma != null && !passwordConferma.isEmpty());
+		String password = utente.getPassword();
 
-        if (isBlank(utente.getNome())
-                || isBlank(utente.getCognome())
-                || utente.getDataNascita() == null
-                || isBlank(email)
-                || isBlank(password)
-                || isBlank(passwordConferma)) {
+		LOGGER.info("Dati ricevuti:");
+		LOGGER.info("Nome: {}", utente.getNome());
+		LOGGER.info("Cognome: {}", utente.getCognome());
+		LOGGER.info("Data nascita: {}", utente.getDataNascita());
+		LOGGER.info("Telefono: {}", utente.getTelefono());
+		LOGGER.info("Email: {}", email);
+		LOGGER.info("Password presente: {}", password != null && !password.isEmpty());
+		LOGGER.info("Conferma password presente: {}",
+				passwordConferma != null && !passwordConferma.isEmpty());
 
-            LOGGER.warn("Almeno un campo obbligatorio è vuoto o non valido.");
-            addActionError(getText("registration.error"));
-            return INPUT;
-        }
+		if (isBlank(utente.getNome())
+				|| isBlank(utente.getCognome())
+				|| utente.getDataNascita() == null
+				|| isBlank(email)
+				|| isBlank(password)
+				|| isBlank(passwordConferma)) {
 
-        if (!password.equals(passwordConferma)) {
-            LOGGER.warn("Le password non coincidono.");
-            addFieldError("passwordConferma", getText("passwordConferma.match"));
-            return INPUT;
-        }
+			LOGGER.warn("Almeno un campo obbligatorio è vuoto o non valido.");
+			addActionError(getText("registration.error"));
+			return INPUT;
+		}
 
-        LOGGER.info("Password e conferma coincidono.");
+		if (!password.equals(passwordConferma)) {
+			LOGGER.warn("Le password non coincidono.");
+			addFieldError("passwordConferma", getText("passwordConferma.match"));
+			return INPUT;
+		}
 
-        try {
-            LOGGER.info("Controllo email duplicata per: {}", email);
+		LOGGER.info("Password e conferma coincidono.");
 
-            boolean emailGiaPresente =
-                    UtenteDAOFactory.getDAO().getUtenteByEmail(email);
+		try {
+			LOGGER.info("Controllo email duplicata per: {}", email);
 
-            LOGGER.info("Esito controllo email duplicata: {}", emailGiaPresente);
+			boolean emailGiaPresente =
+					UtenteDAOFactory.getDAO().getUtenteByEmail(email);
 
-            if (emailGiaPresente) {
-                LOGGER.warn("Email già registrata: {}", email);
-                addFieldError("email", getText("email.duplicate"));
-                return INPUT;
-            }
+			LOGGER.info("Esito controllo email duplicata: {}", emailGiaPresente);
 
-            utente.setEmail(email);
+			if (emailGiaPresente) {
+				LOGGER.warn("Email già registrata: {}", email);
+				addFieldError("email", getText("email.duplicate"));
+				return INPUT;
+			}
 
-            LOGGER.info("Tentativo di registrazione dell'utente: {}", email);
-            LOGGER.info("Member id prima del salvataggio: {}", utente.getMemberId());
+			utente.setEmail(email);
 
-            memberId = UtenteDAOFactory.getDAO().registra(utente);
+			LOGGER.info("Tentativo di registrazione dell'utente: {}", email);
+			LOGGER.info("Member id prima del salvataggio: {}", utente.getMemberId());
 
-            LOGGER.info("Registrazione completata. Member id generato: {}", memberId);
+			memberId = UtenteDAOFactory.getDAO().registra(utente);
 
-            addActionMessage(
-                getText("registration.success", new String[] { memberId })
-            );
+			LOGGER.info("Registrazione completata. Member id generato: {}", memberId);
 
-            LOGGER.info("=== FINE REGISTRAZIONE: SUCCESS ===");
-            return SUCCESS;
+			addActionMessage(
+					getText("registration.success", new String[] { memberId })
+					);
 
-        } catch (Exception e) {
-            LOGGER.error("=== ERRORE DURANTE LA REGISTRAZIONE ===", e);
-            addActionError(getText("registration.error"));
-            return INPUT;
-        }
-    }
+			LOGGER.info("=== FINE REGISTRAZIONE: SUCCESS ===");
+			return SUCCESS;
 
-    private boolean isBlank(String value) {
-        return value == null || value.trim().isEmpty();
-    }
+		} catch (Exception e) {
+			LOGGER.error("=== ERRORE DURANTE LA REGISTRAZIONE ===", e);
+			addActionError(getText("registration.error"));
+			return INPUT;
+		}
+	}
 
-    public Utente getUtente() {
-        return utente;
-    }
+	private boolean isBlank(String value) {
+		return value == null || value.trim().isEmpty();
+	}
 
-    public void setUtente(Utente utente) {
-        this.utente = utente;
-    }
+	public Utente getUtente() {
+		return utente;
+	}
 
-    public String getPasswordConferma() {
-        return passwordConferma;
-    }
+	public void setUtente(Utente utente) {
+		this.utente = utente;
+	}
 
-    public void setPasswordConferma(String passwordConferma) {
-        this.passwordConferma = passwordConferma;
-    }
+	public String getPasswordConferma() {
+		return passwordConferma;
+	}
 
-    public String getMemberId() {
-        return memberId;
-    }
+	public void setPasswordConferma(String passwordConferma) {
+		this.passwordConferma = passwordConferma;
+	}
 
-    public void setMemberId(String memberId) {
-        this.memberId = memberId;
-    }
+	public String getMemberId() {
+		return memberId;
+	}
 
-	
+	public void setMemberId(String memberId) {
+		this.memberId = memberId;
+	}
+
+
 }

@@ -79,4 +79,30 @@ public class AggiungiRecensione extends ActionSupport implements UserAware {
 		this.utente = utente;
 	}
 
+	public Integer getIdLibro() {
+		return idLibro;
+	}
+
+	public void setIdLibro(Integer idLibro) {
+		this.idLibro = idLibro;
+	}
+
+	public Integer getStelle() {
+		return stelle;
+	}
+
+	public void setStelle(Integer stelle) {
+		this.stelle = stelle;
+	}
+
+	public String getTesto() {
+		return testo;
+	}
+
+	public void setTesto(String testo) {
+		this.testo = testo;
+	}
+	
+	
+
 }

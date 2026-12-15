@@ -10,12 +10,30 @@
 	content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <meta name="description" content="" />
 <meta name="author" content="" />
-<title>Biblioteca Digitale - Area Utente</title>
+<s:if test="utente.segretario == true">
+	<title>Biblioteca Digitale - Area Segretario</title>
+</s:if>
+<s:else>
 
-<!-- Favicon -->
-<link rel="icon" type="image/x-icon"
-	href="${pageContext.request.contextPath}/assets/favicon.ico" />
+	<title>Biblioteca Digitale - Area Utente</title>
 
+</s:else>
+
+<!-- Favicon-->
+<link rel="icon" type="image/png"
+	href="${pageContext.request.contextPath}/assets/ico/favicon-96x96.png"
+	sizes="96x96" />
+<link rel="icon" type="image/svg+xml"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.svg" />
+<link rel="shortcut icon"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180"
+	href="${pageContext.request.contextPath}/assets/ico/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="tomo" />
+<link rel="manifest"
+	href="${pageContext.request.contextPath}/assets/ico/site.webmanifest" />
+<meta name="description" content="" />
+<meta name="author" content="" />
 <!-- Font Awesome icons (free version) -->
 <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
 	crossorigin="anonymous"></script>
@@ -35,7 +53,13 @@
 <body id="page-top">
 
 	<!-- Navigation -->
-	<%@ include file="/WEB-INF/privato/frame_navigation_privato.jsp"%>
+	<s:if test="utente.segretario == true">
+		<%@ include
+			file="/WEB-INF/privato/segretario/frame_navigation_segretario.jsp"%>
+	</s:if>
+	<s:else>
+		<%@ include file="/WEB-INF/privato/frame_navigation_privato.jsp"%>
+	</s:else>
 
 	<!-- Masthead Area Utente -->
 	<header class="masthead bg-primary text-white text-center"
@@ -50,64 +74,63 @@
 						value="utente.cognome" />
 				</strong>
 			</p>
-			
+
 
 		</div>
 	</header>
 
 	<!-- Menu Utente -->
 	<s:if test="utente.segretario">
-	
+
 		<section class="page-section">
-		<div class="container">
-			<div class="row justify-content-center mb-4">
+			<div class="container">
 
-				<div class="col-md-3 mb-3">
-					<s:a action="ShowCercaUtente" namespace='/privato/segretario' cssClass="btn btn-primary btn-lg btn-block">
-						<i class="fas fa-book"></i> Gestione Utente e prestiti
-                        </s:a>
+
+				<div class="row justify-content-center mb-4">
+					<div class="col-md-4 mb-3">
+						<s:a action="ShowCercaUtente" namespace='/privato/segretario'
+							cssClass="btn btn-secondary btn-lg w-100">
+							<i class="fas fa-star"></i> Gestione Utente e prestiti
+        </s:a>
+					</div>
+					<div class="col-md-4 mb-3">
+						<s:a action="GestioneLibri" namespace='/privato/segretario'
+							cssClass="btn btn-secondary btn-lg w-100">
+							<i class="fas fa-book"></i> Gestione Libri
+        </s:a>
+					</div>
 				</div>
 
-			
-				<div class="col-md-3 mb-3">
-					<s:a action="GestioneLibri" namespace='/privato/segretario' cssClass="btn btn-info btn-lg btn-block">
-						<i class="fas fa-star"></i> Gestione Libri
-                        </s:a>
-				</div>
-				
-				
+
 
 
 			</div>
-		</div>
-	</section>
-		
-	
-	
+
+		</section>
+
+
+
 	</s:if>
 	<s:else>
-	<section class="page-section">
-		<div class="container">
-			<div class="row justify-content-center mb-4">
-
-				<div class="col-md-3 mb-3">
-					<s:a action="PrestitoAction" namespace='/privato' cssClass="btn btn-primary btn-lg btn-block">
-						<i class="fas fa-book"></i> Miei Prestiti
-                        </s:a>
+		<section class="page-section">
+			<div class="container">
+				<div class="row justify-content-center mb-4">
+					<div class="col-md-4 mb-3">
+						<s:a action="PrestitoAction" namespace='/privato'
+							cssClass="btn btn-secondary btn-lg w-100">
+							<i class="fas fa-book"></i> I Miei Prestiti
+        </s:a>
+					</div>
+					<div class="col-md-4 mb-3">
+						<s:a action="Recesnioni" namespace='/privato'
+							cssClass="btn btn-secondary btn-lg w-100">
+							<i class="fas fa-star"></i> Le Mie Recensioni
+        </s:a>
+					</div>
 				</div>
-
-			
-				<div class="col-md-3 mb-3">
-					<s:a action="Recensioni" namespace='/privato' cssClass="btn btn-info btn-lg btn-block">
-						<i class="fas fa-star"></i> Mie Recensioni
-                        </s:a>
-				</div>
-
-
 			</div>
-		</div>
-	</section>
-	
+		</section>
+
 	</s:else>
 
 	<%@ include file="/WEB-INF/footer.html"%>

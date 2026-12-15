@@ -14,9 +14,21 @@
 
 <title>Gestione Libri | Biblioteca Digitale</title>
 
-<!-- Favicon -->
-<link rel="icon" type="image/x-icon"
-	href="${pageContext.request.contextPath}/assets/favicon.ico" />
+<!-- Favicon-->
+<link rel="icon" type="image/png"
+	href="${pageContext.request.contextPath}/assets/ico/favicon-96x96.png"
+	sizes="96x96" />
+<link rel="icon" type="image/svg+xml"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.svg" />
+<link rel="shortcut icon"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180"
+	href="${pageContext.request.contextPath}/assets/ico/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="tomo" />
+<link rel="manifest"
+	href="${pageContext.request.contextPath}/assets/ico/site.webmanifest" />
+<meta name="description" content="" />
+<meta name="author" content="" />
 
 <!-- Font Awesome -->
 <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
@@ -51,7 +63,7 @@
 
 		<div class="container">
 
-			<h1 class="masthead-heading text-uppercase mb-0">Catalogo</h1>
+			<h1 class="masthead-heading text-uppercase mb-0">Gestione Libri</h1>
 
 			<div class="divider-custom divider-light">
 
@@ -65,8 +77,7 @@
 
 			</div>
 
-			<p class="masthead-subheading font-weight-light mb-0">Scopri
-				tutti i libri disponibili nella nostra biblioteca</p>
+			<p class="masthead-subheading font-weight-light mb-0">Da qui potrai gestire l'intero catalogo</p>
 
 		</div>
 	</header>
@@ -118,7 +129,7 @@
 
 					<s:if test="titolo != null && !titolo.trim().isEmpty()">
 						<a
-							href="<s:url action='Catalogo' namespace='/' includeParams='none'/>"
+							href="<s:url action='GestioneLibri' namespace='/privato/segretario' includeParams='none'/>"
 							class="btn btn-outline-secondary"> Reset </a>
 					</s:if>
 
@@ -625,7 +636,7 @@
 
 					<div class="modal-footer">
 						<a
-							href="<s:url action='Catalogo' namespace='/' includeParams='none'/>"
+							href="<s:url action='GestioneLibri' namespace='/privato/segretario' includeParams='none'/>"
 							class="btn btn-outline-secondary">Reset</a>
 						<button type="button" class="btn btn-secondary"
 							data-bs-dismiss="modal">Chiudi</button>

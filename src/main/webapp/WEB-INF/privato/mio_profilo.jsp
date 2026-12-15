@@ -9,8 +9,21 @@
 <meta name="description"
 	content="Il tuo profilo nella Biblioteca Digitale." />
 <title>Mio Profilo | Biblioteca Digitale</title>
-<link rel="icon" type="image/x-icon"
-	href="${pageContext.request.contextPath}/assets/favicon.ico" />
+<!-- Favicon-->
+<link rel="icon" type="image/png"
+	href="${pageContext.request.contextPath}/assets/ico/favicon-96x96.png"
+	sizes="96x96" />
+<link rel="icon" type="image/svg+xml"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.svg" />
+<link rel="shortcut icon"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180"
+	href="${pageContext.request.contextPath}/assets/ico/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="tomo" />
+<link rel="manifest"
+	href="${pageContext.request.contextPath}/assets/ico/site.webmanifest" />
+<meta name="description" content="" />
+<meta name="author" content="" />
 <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
 	crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700"
@@ -26,7 +39,8 @@
 <body id="page-top">
 	<!-- Navigation -->
 	<s:if test="utente.segretario == true">
-		<%@ include file="/WEB-INF/privato/segretario/frame_navigation_segretario.jsp"%>
+		<%@ include
+			file="/WEB-INF/privato/segretario/frame_navigation_segretario.jsp"%>
 	</s:if>
 	<s:else>
 		<%@ include file="/WEB-INF/privato/frame_navigation_privato.jsp"%>
@@ -77,54 +91,52 @@
 							<div class="row g-3">
 								<div class="col-md-6">
 									<div class="p-3 bg-light rounded-3">
-										<small class="text-muted d-block">Nome</small>
-										<strong><s:property value="utente.nome" /></strong>
+										<small class="text-muted d-block">Nome</small> <strong><s:property
+												value="utente.nome" /></strong>
 									</div>
 								</div>
 
 								<div class="col-md-6">
 									<div class="p-3 bg-light rounded-3">
-										<small class="text-muted d-block">Cognome</small>
-										<strong><s:property value="utente.cognome" /></strong>
+										<small class="text-muted d-block">Cognome</small> <strong><s:property
+												value="utente.cognome" /></strong>
 									</div>
 								</div>
 
 								<div class="col-md-6">
 									<div class="p-3 bg-light rounded-3">
-										<small class="text-muted d-block">Email</small>
-										<strong><s:property value="utente.email" /></strong>
+										<small class="text-muted d-block">Email</small> <strong><s:property
+												value="utente.email" /></strong>
 									</div>
 								</div>
 
 								<div class="col-md-6">
 									<div class="p-3 bg-light rounded-3">
-										<small class="text-muted d-block">Telefono</small>
-										<strong><s:property value="utente.telefono" default="Non disponibile" /></strong>
+										<small class="text-muted d-block">Telefono</small> <strong><s:property
+												value="utente.telefono" default="Non disponibile" /></strong>
 									</div>
 								</div>
 
 								<div class="col-md-6">
 									<div class="p-3 bg-light rounded-3">
-										<small class="text-muted d-block">Data di nascita</small>
-										<strong><s:date name="utente.dataNascita" format="dd/MM/yyyy" /></strong>
+										<small class="text-muted d-block">Data di nascita</small> <strong><s:date
+												name="utente.dataNascita" format="dd/MM/yyyy" /></strong>
 									</div>
 								</div>
 
 								<div class="col-md-6">
 									<div class="p-3 bg-light rounded-3">
-										<small class="text-muted d-block">Member ID</small>
-										<strong><s:property value="utente.memberId" /></strong>
+										<small class="text-muted d-block">Member ID</small> <strong><s:property
+												value="utente.memberId" /></strong>
 									</div>
 								</div>
 
 								<div class="col-12">
 									<div class="p-3 bg-light rounded-3">
-										<small class="text-muted d-block">Ruolo</small>
-										<strong>
+										<small class="text-muted d-block">Ruolo</small> <strong>
 											<s:if test="utente.segretario == true">
 												Segretario
-											</s:if>
-											<s:else>
+											</s:if> <s:else>
 												Utente
 											</s:else>
 										</strong>
@@ -133,45 +145,6 @@
 							</div>
 						</div>
 					</div>
-
-					<!-- Cambio password -->
-					<s:if test="utente.segretario">
-						<div class="card shadow-sm border-0 rounded-4">
-							<div class="card-body p-4">
-								<h4 class="mb-3">
-									<i class="fas fa-key me-2 text-primary"></i> Cambia password
-								</h4>
-								<s:form action="CambiaPassword" namespace="/privato"
-									method="post" theme="simple">
-									<div class="mb-3">
-										<label for="passwordAttuale" class="form-label">
-											Password attuale </label>
-										<s:password name="passwordAttuale" id="passwordAttuale"
-											cssClass="form-control"
-											placeholder="Inserisci la password attuale" />
-									</div>
-									<div class="mb-3">
-										<label for="nuovaPassword" class="form-label"> Nuova
-											password </label>
-										<s:password name="nuovaPassword" id="nuovaPassword"
-											cssClass="form-control"
-											placeholder="Inserisci la nuova password" />
-									</div>
-									<div class="mb-3">
-										<label for="confermaPassword" class="form-label">
-											Conferma nuova password </label>
-										<s:password name="confermaPassword" id="confermaPassword"
-											cssClass="form-control"
-											placeholder="Conferma la nuova password" />
-									</div>
-									<div class="d-grid">
-										<s:submit cssClass="btn btn-primary">
-											<i class="fas fa-save me-2"></i> Aggiorna password</s:submit>
-									</div>
-								</s:form>
-							</div>
-						</div>
-					</s:if>
 
 				</div>
 			</div>

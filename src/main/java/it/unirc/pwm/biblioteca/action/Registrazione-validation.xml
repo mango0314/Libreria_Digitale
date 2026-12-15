@@ -34,13 +34,13 @@
 	</field>
 
 	<field name="dataNascita">
-		<field-validator type="required">
-			<message key="dataNascita.required" />
-		</field-validator>
-		<field-validator type="conversion">
-			<message key="dataNascita.conversion" />
-		</field-validator>
-	</field>
+    <field-validator type="required">
+        <message key="dataNascita.required" />
+    </field-validator>
+    <field-validator type="conversion">
+        <message key="dataNascita.conversion" />
+    </field-validator>
+</field>
 
 	<field name="telefono">
 		<field-validator type="requiredstring">

@@ -14,17 +14,28 @@
 
 <title>Cerca Utente | Biblioteca Digitale</title>
 
-<!-- Favicon -->
-<link rel="icon" type="image/x-icon"
-	href="${pageContext.request.contextPath}/assets/favicon.ico" />
+<!-- Favicon-->
+<link rel="icon" type="image/png"
+	href="${pageContext.request.contextPath}/assets/ico/favicon-96x96.png"
+	sizes="96x96" />
+<link rel="icon" type="image/svg+xml"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.svg" />
+<link rel="shortcut icon"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180"
+	href="${pageContext.request.contextPath}/assets/ico/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="tomo" />
+<link rel="manifest"
+	href="${pageContext.request.contextPath}/assets/ico/site.webmanifest" />
+<meta name="description" content="" />
+<meta name="author" content="" />
 
 <!-- Font Awesome -->
 <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
 	crossorigin="anonymous"></script>
 
 <!-- Google Fonts -->
-<link
-	href="https://fonts.googleapis.com/css?family=Montserrat:400,700"
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700"
 	rel="stylesheet" type="text/css" />
 
 <link
@@ -43,7 +54,8 @@
 <body id="page-top">
 
 	<!-- Navigation -->
-	<%@ include file="/WEB-INF/privato/segretario/frame_navigation_segretario.jsp"%>
+	<%@ include
+		file="/WEB-INF/privato/segretario/frame_navigation_segretario.jsp"%>
 
 	<!-- Masthead -->
 	<header class="masthead bg-primary text-white text-center"
@@ -65,8 +77,8 @@
 
 			</div>
 
-			<p class="masthead-subheading font-weight-light mb-0">Cerca un utente
-				 e i suoi prestiti inserendo il member ID</p>
+			<p class="masthead-subheading font-weight-light mb-0">Cerca un
+				utente e i suoi prestiti inserendo il member ID</p>
 
 		</div>
 	</header>
@@ -74,7 +86,7 @@
 	<!-- Ricerca prestiti -->
 	<section class="page-section" id="cercaUtente">
 		<div class="container">
-		
+
 			<s:if test="hasActionErrors()">
 				<div class="alert alert-danger" role="alert">
 					<s:actionerror />
@@ -104,8 +116,7 @@
 
 								<div class="input-group">
 									<s:textfield name="memberId" id="memberId"
-										placeholder="Inserisci il member ID"
-										cssClass="form-control" />
+										placeholder="Inserisci il member ID" cssClass="form-control" />
 
 									<button type="submit" class="btn btn-primary">
 										<i class="fas fa-search"></i> Cerca
@@ -120,7 +131,7 @@
 				</div>
 			</div>
 
-			
+
 		</div>
 	</section>
 

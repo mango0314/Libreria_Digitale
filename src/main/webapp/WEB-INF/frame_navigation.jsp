@@ -3,7 +3,11 @@
 	class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top"
 	id="mainNav">
 	<div class="container">
-		<a class="navbar-brand" href="#page-top">Home</a>
+		<a class="navbar-brand p-0"
+			href="<s:url action='Home' namespace='/' includeParams='none'/>">
+			<img src="${pageContext.request.contextPath}/assets/img/favicon-96x96.png"
+			alt="Logo" style="height: 60px; width: auto;">
+		</a>
 		<button
 			class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded"
 			type="button" data-bs-toggle="collapse"

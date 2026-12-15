@@ -51,6 +51,9 @@ public class ModificaLibro extends ActionSupport implements UserAware {
 			return ERROR;
 		}
 
+		if (titolo != null) {
+			libro.setTitolo(titolo.trim());
+		}
 
 
 		// Descrizione: modifica solo se è stata inviata

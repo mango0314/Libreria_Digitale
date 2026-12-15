@@ -14,9 +14,21 @@
 
 <title>Gestione Utente e Prestiti | Biblioteca Digitale</title>
 
-<!-- Favicon -->
-<link rel="icon" type="image/x-icon"
-	href="${pageContext.request.contextPath}/assets/favicon.ico" />
+<!-- Favicon-->
+<link rel="icon" type="image/png"
+	href="${pageContext.request.contextPath}/assets/ico/favicon-96x96.png"
+	sizes="96x96" />
+<link rel="icon" type="image/svg+xml"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.svg" />
+<link rel="shortcut icon"
+	href="${pageContext.request.contextPath}/assets/ico/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180"
+	href="${pageContext.request.contextPath}/assets/ico/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="tomo" />
+<link rel="manifest"
+	href="${pageContext.request.contextPath}/assets/ico/site.webmanifest" />
+<meta name="description" content="" />
+<meta name="author" content="" />
 
 <!-- Font Awesome -->
 <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"
@@ -66,8 +78,7 @@
 
 			</div>
 
-			<p class="masthead-subheading font-weight-light mb-0">Cerca i
-				prestiti di un utente tramite il suo member ID</p>
+			<p class="masthead-subheading font-weight-light mb-0">Gestisci i prestiti dell'utente cercato</p>
 
 		</div>
 	</header>
@@ -166,7 +177,7 @@
 				<div class="alert alert-warning text-center mb-4" role="alert">
 					Nessun utente trovato per il member ID inserito.</div>
 			</s:elseif>
-			
+
 
 			<!-- Elenco prestiti -->
 			<s:if test="prestiti != null && !prestiti.isEmpty()">

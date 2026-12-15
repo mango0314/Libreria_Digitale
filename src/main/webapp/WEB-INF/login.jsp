@@ -11,8 +11,17 @@
 <meta name="author" content="" />
 <title>Biblioteca Digitale</title>
 
-<!-- Favicon -->
-<link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+<!-- Favicon-->
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/ico/favicon-96x96.png"
+	sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/assets/ico/favicon.svg" />
+<link rel="shortcut icon" href="${pageContext.request.contextPath}/assets/ico/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180"
+	href="${pageContext.request.contextPath}/assets/ico/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="tomo" />
+<link rel="manifest" href="${pageContext.request.contextPath}/assets/ico/site.webmanifest" />
+<meta name="description" content="" />
+<meta name="author" content="" />
 
 <!-- Font Awesome icons (free version) -->
 <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"

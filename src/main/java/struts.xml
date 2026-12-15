@@ -254,11 +254,11 @@
 		<action name="AccettaPrestito"
 			class="it.unirc.pwm.biblioteca.action.privato.segretario.AccettaPrestito">
 			<result name="success" type="redirectAction">
-				<param name="actionName">CercaPrestiti</param>
+				<param name="actionName">GestioneUtente</param>
 				<param name="namespace">/privato/segretario</param>
 			</result>
 			<result name="error" type="redirectAction">
-				<param name="actionName">CercaPrestiti</param>
+				<param name="actionName">GestioneUtente</param>
 				<param name="namespace">/privato/segretario</param>
 			</result>
 		</action>
@@ -266,11 +266,11 @@
 		<action name="Restituito"
 			class="it.unirc.pwm.biblioteca.action.privato.segretario.Restituito">
 			<result name="success" type="redirectAction">
-				<param name="actionName">CercaPrestiti</param>
+				<param name="actionName">GestioneUtente</param>
 				<param name="namespace">/privato/segretario</param>
 			</result>
 			<result name="error" type="redirectAction">
-				<param name="actionName">CercaPrestiti</param>
+				<param name="actionName">GestioneUtente</param>
 				<param name="namespace">/privato/segretario</param>
 			</result>
 		</action>
@@ -368,8 +368,8 @@
 
 	<package name="api" extends="json-default" namespace="/api">
 
-		<action name="CatalogoJson"
-			class="it.unirc.pwm.biblioteca.action.api.CatalogoJson">
+		<action name="CatalogoJsonDTO"
+			class="it.unirc.pwm.biblioteca.action.api.CatalogoJsonDTO">
 			<result name="success" type="json">
 				<param name="root">result</param>
 			</result>
