@@ -8,7 +8,7 @@ public class PrestitoDAOFactory {
   private PrestitoDAOFactory(){
   }
   
-  public static synchronized PrestitoDAO getDAO() { // centralizzo qui la scelta dell'operazione e basterà cambiare solo questa
+  public static synchronized PrestitoDAO getDAO() { 
     if ( dao == null ) {
     	dao = new PrestitoDAOImpl();
     }

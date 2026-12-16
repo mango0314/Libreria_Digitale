@@ -19,7 +19,7 @@ public class PasswordStrenghtValidator extends FieldValidatorSupport {
         String password = (String) getFieldValue(getFieldName(), object);
 
         if (password == null || password.isEmpty()) {
-            return; // ci pensa requiredstring
+            return; // 
         }
 
         boolean valida = password.length() >= LUNGHEZZA_MINIMA

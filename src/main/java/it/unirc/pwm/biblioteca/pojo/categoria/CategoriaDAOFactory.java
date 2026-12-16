@@ -8,7 +8,7 @@ public class CategoriaDAOFactory {
   private CategoriaDAOFactory(){
   }
   
-  public static synchronized CategoriaDAO getDAO() { // centralizzo qui la scelta dell'operazione e basterà cambiare solo questa
+  public static synchronized CategoriaDAO getDAO() { 
     if ( dao == null ) {
     	dao = new CategoriaDAOImpl();
     }

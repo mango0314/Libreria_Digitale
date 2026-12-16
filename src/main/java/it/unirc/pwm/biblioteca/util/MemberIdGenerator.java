@@ -3,7 +3,7 @@ package it.unirc.pwm.biblioteca.util;
 import java.security.SecureRandom;
 
 public final class MemberIdGenerator {
-    private static final String ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // 31 simboli
+    private static final String ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; 
     private static final SecureRandom RNG = new SecureRandom();
 
     public static String generate() {

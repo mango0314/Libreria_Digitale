@@ -1,22 +1,13 @@
 package it.unirc.pwm.biblioteca.action.privato;
 
 import java.util.List;
-import java.util.Map;
-
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.struts2.ActionContext;
 import org.apache.struts2.ActionSupport;
-import org.apache.struts2.action.SessionAware;
 
 import it.unirc.pwm.biblioteca.pojo.categoria.Categoria;
-import it.unirc.pwm.biblioteca.pojo.categoria.CategoriaDAO;
 import it.unirc.pwm.biblioteca.pojo.categoria.CategoriaDAOFactory;
-import it.unirc.pwm.biblioteca.pojo.libro.Libro;
-import it.unirc.pwm.biblioteca.pojo.libro.LibroDAO;
-import it.unirc.pwm.biblioteca.pojo.libro.LibroDAOFactory;
 import it.unirc.pwm.biblioteca.pojo.lingua.Lingua;
-import it.unirc.pwm.biblioteca.pojo.lingua.LinguaDAO;
 import it.unirc.pwm.biblioteca.pojo.lingua.LinguaDAOFactory;
 import it.unirc.pwm.biblioteca.pojo.prestito.PrestitoDAO;
 import it.unirc.pwm.biblioteca.pojo.prestito.Prestito;

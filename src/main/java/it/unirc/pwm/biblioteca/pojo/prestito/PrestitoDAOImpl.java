@@ -181,15 +181,13 @@ public class PrestitoDAOImpl implements PrestitoDAO {
 	    try {
 	        transaction = session.beginTransaction();
 
-	        // 1. segna il libro come non disponibile
 	        libro.setDisponibilita(false);
 	        session.merge(libro);
 
-	        // 2. crea il prestito in elaborazione
 	        Prestito p = new Prestito();
 	        p.setUtente(utente);
 	        p.setLibro(libro);
-	        p.setStato(0); // IN_ELABORAZIONE
+	        p.setStato(0); // IN ELABORAZIONE
 	        session.persist(p);
 
 	        transaction.commit();

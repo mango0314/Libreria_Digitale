@@ -23,7 +23,7 @@ public class Prestito implements java.io.Serializable {
 	private Date dataInizio;
 	private Date dataFine;
 	private Date dataRestituzione;
-	private int stato; // 0 = IN ELABORAZIONE ; 1 = ATTIVO ; 2 = CONCLUSO
+	private int stato; // 0 = IN ELABORAZIONE ; 1 = ATTIVO ; 2 = RESTITUITO
 
 	public Prestito() {
 	}

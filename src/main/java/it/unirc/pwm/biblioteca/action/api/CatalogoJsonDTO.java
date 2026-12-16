@@ -15,14 +15,13 @@ import it.unirc.pwm.biblioteca.pojo.libro.LibroDAOFactory;
 public class CatalogoJsonDTO extends ActionSupport {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger LOGGER = LogManager.getLogger(CatalogoJson.class);
+    private static final Logger LOGGER = LogManager.getLogger(CatalogoJsonDTO.class);
 
     private String titolo;
     private String nomeAutore;
     private Integer idCategoria;
     private Integer idLingua;
 
-    // Output: lista di DTO, non di entità Hibernate
     private ArrayList<LibroDTO> result;
 
     @Override

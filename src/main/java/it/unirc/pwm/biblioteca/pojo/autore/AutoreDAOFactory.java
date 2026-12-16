@@ -8,7 +8,7 @@ public class AutoreDAOFactory {
   private AutoreDAOFactory(){
   }
   
-  public static synchronized AutoreDAO getDAO() { // centralizzo qui la scelta dell'operazione e basterà cambiare solo questa
+  public static synchronized AutoreDAO getDAO() { 
     if ( dao == null ) {
     	dao = new AutoreDAOImpl();
     }

@@ -10,6 +10,11 @@ import it.unirc.pwm.biblioteca.util.UserAware;
 
 public class EliminaUtente extends ActionSupport implements UserAware {
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	private Utente utente;
 
     private String memberId;

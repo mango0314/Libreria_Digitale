@@ -8,7 +8,7 @@ public class LibroDAOFactory {
   private LibroDAOFactory(){
   }
   
-  public static synchronized LibroDAO getDAO() { // centralizzo qui la scelta dell'operazione e basterà cambiare solo questa
+  public static synchronized LibroDAO getDAO() {
     if ( dao == null ) {
     	dao = new LibroDAOImpl();
     }

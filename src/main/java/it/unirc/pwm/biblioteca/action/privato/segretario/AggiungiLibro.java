@@ -43,7 +43,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
     private String nuovoAutoreCognome;
     private String nuovoAutoreBiografia;
 
-    // Risultati delle conversioni, calcolati in validate()
     private Date dataPubblicazioneSql;
     private Date dataNascitaSql;
     private boolean nuovoAutorePresente;
@@ -56,7 +55,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
     @Override
     public void validate() {
 
-        // Formato della data di pubblicazione
         if (dataPubblicazione != null && !dataPubblicazione.isBlank()) {
             try {
                 dataPubblicazioneSql =
@@ -67,7 +65,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
             }
         }
 
-        // Coerenza del blocco nuovo autore: nome e cognome insieme
         boolean nomePresente = nuovoAutoreNome != null
                 && !nuovoAutoreNome.trim().isEmpty();
         boolean cognomePresente = nuovoAutoreCognome != null
@@ -80,7 +77,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
                     "Per il nuovo autore inserisci sia nome sia cognome.");
         }
 
-        // Formato della data di nascita, solo se il nuovo autore è compilato
         if (nuovoAutorePresente
                 && nuovoAutoreDataNascita != null
                 && !nuovoAutoreDataNascita.isBlank()) {
@@ -97,7 +93,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
     @Override
     public String execute() {
 
-        // ISBN duplicato
         Libro libroEsistente = LibroDAOFactory.getDAO()
                 .getLibroByIsbn(libro.getIsbn().trim());
 
@@ -106,7 +101,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
             return ERROR;
         }
 
-        // Relazioni del libro
         Categoria categoria = CategoriaDAOFactory.getDAO()
                 .getCategoriaById(idCategoria);
 
@@ -135,16 +129,12 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
         libro.setLingua(lingua);
         libro.setEditore(editore);
 
-        // Data già convertita in validate()
         libro.setDataPubblicazione(dataPubblicazioneSql);
 
-        // Disponibilità iniziale
         libro.setDisponibilita(true);
 
-        // Autori
         libro.setAutores(new HashSet<>());
 
-        // Autori già esistenti selezionati nel modal
         if (idAutori != null) {
             for (Integer idAutore : idAutori) {
 
@@ -157,7 +147,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
             }
         }
 
-        // Nuovo autore, se inserito
         if (nuovoAutorePresente) {
 
             Autore autoreEsistente = AutoreDAOFactory.getDAO()
@@ -177,7 +166,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
                 autore.setCognome(nuovoAutoreCognome.trim());
                 autore.setBiografia(nuovoAutoreBiografia);
 
-                // Data di nascita già convertita in validate()
                 autore.setDataNascita(dataNascitaSql);
 
                 boolean autoreSalvato = AutoreDAOFactory.getDAO()
@@ -193,7 +181,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
             libro.getAutores().add(autore);
         }
 
-        // Salvataggio del libro
         boolean libroSalvato = LibroDAOFactory.getDAO().salvaLibro(libro);
 
         if (!libroSalvato) {
@@ -208,7 +195,6 @@ public class AggiungiLibro extends ActionSupport implements UserAware {
         return SUCCESS;
     }
 
-    // Getter e setter
 
     public Libro getLibro() {
         return libro;

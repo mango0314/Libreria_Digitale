@@ -8,7 +8,7 @@ public class RecensioneDAOFactory {
   private RecensioneDAOFactory(){
   }
   
-  public static synchronized RecensioneDAO getDAO() { // centralizzo qui la scelta dell'operazione e basterà cambiare solo questa
+  public static synchronized RecensioneDAO getDAO() { 
     if ( dao == null ) {
     	dao = new RecensioneDAOImpl();
     }

@@ -28,13 +28,12 @@ import it.unirc.pwm.biblioteca.util.UserAware;
 public class GestioneUtente extends ActionSupport implements UserAware {
 
     private static final long serialVersionUID = 1L;
-    private static final Logger LOGGER = LogManager.getLogger(Prestito.class);
+    private static final Logger LOGGER = LogManager.getLogger(GestioneUtente.class);
 
 
     private Utente utente;
     private String memberId;
     
-    // Output
     private List<Prestito> prestiti;
     private List<Categoria> categorie;
     private List<Lingua> lingue;

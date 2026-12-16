@@ -94,7 +94,7 @@ public class AutoreDAOImpl implements AutoreDAO {
 		return res;
 	}
 
-	// Ricerca per nome e cognome (supporta anche "nome cognome")
+	// Ricerca per nome e cognome 
 	public List<Autore> cercaAutore(String termine) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		Transaction transaction = null;

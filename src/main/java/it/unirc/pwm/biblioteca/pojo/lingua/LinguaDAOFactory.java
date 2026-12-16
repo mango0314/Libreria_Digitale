@@ -8,7 +8,7 @@ public class LinguaDAOFactory {
   private LinguaDAOFactory(){
   }
   
-  public static synchronized LinguaDAO getDAO() { // centralizzo qui la scelta dell'operazione e basterà cambiare solo questa
+  public static synchronized LinguaDAO getDAO() { 
     if ( dao == null ) {
     	dao = new LinguaDAOImpl();
     }

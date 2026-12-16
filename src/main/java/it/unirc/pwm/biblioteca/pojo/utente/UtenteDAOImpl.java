@@ -68,7 +68,6 @@ public class UtenteDAOImpl implements UtenteDAO {
 
 			} catch (ConstraintViolationException e) {
 
-				DAO_LOGGER.error("ConstraintViolationException durante il salvataggio", e);
 				DAO_LOGGER.error("Messaggio violazione: {}", e.getMessage());
 
 				if (tx != null && tx.isActive()) {
@@ -78,10 +77,7 @@ public class UtenteDAOImpl implements UtenteDAO {
 
 				String messaggio = String.valueOf(e.getMessage());
 
-				if (!messaggio.contains("uq_utente_member_id")) {
-					DAO_LOGGER.error("Violazione non legata al member_id. Interrompo il salvataggio.");
-					throw e;
-				}
+				
 
 				DAO_LOGGER.warn("Collisione sul member_id. Riprovo con un nuovo id.");
 
@@ -98,7 +94,7 @@ public class UtenteDAOImpl implements UtenteDAO {
 		}
 
 		DAO_LOGGER.error("Impossibile generare un member_id dopo 5 tentativi.");
-		throw new IllegalStateException("Impossibile generare member_id");
+		return null;
 	}
 
 	public Utente loginHQL(String email, String password) {
@@ -225,45 +221,6 @@ public class UtenteDAOImpl implements UtenteDAO {
 
 
 
-	// Ricerca per nome e cognome (supporta anche "nome cognome" in ordine invertito)
-	public List<Utente> cercaUtente(String termine) {
-		Session session = HibernateUtil.getSessionFactory().openSession();
-		Transaction transaction = null;
-		List<Utente> res = new ArrayList<>();
-		try {
-			transaction = session.beginTransaction();
-
-			String[] parti = termine.trim().split("\\s+");
-			if (parti.length == 2) {
-				String p1 = "%" + parti[0].toLowerCase() + "%";
-				String p2 = "%" + parti[1].toLowerCase() + "%";
-				res = session.createQuery(
-						"from Utente u where (lower(u.nome) like :p1 and lower(u.cognome) like :p2) "
-								+ "or (lower(u.nome) like :p2 and lower(u.cognome) like :p1) "
-								+ "order by u.nome, u.cognome", Utente.class)
-						.setParameter("p1", p1)
-						.setParameter("p2", p2)
-						.list();
-			} else {
-				String r = "%" + termine.trim().toLowerCase() + "%";
-				res = session.createQuery(
-						"from Utente u where lower(u.nome) like :r or lower(u.cognome) like :r "
-								+ "order by u.nome, u.cognome", Utente.class)
-						.setParameter("r", r)
-						.list();
-			}
-
-			transaction.commit();
-		} catch (HibernateException e) {
-			if (transaction != null) transaction.rollback();
-			e.printStackTrace();
-		} finally {
-			session.close();
-		}
-		return res;
-	}
-
-
 
 	public boolean modificaUtente(Utente u) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
@@ -360,6 +317,8 @@ public class UtenteDAOImpl implements UtenteDAO {
 
 		return esito;
 	}
+
+
 
 
 

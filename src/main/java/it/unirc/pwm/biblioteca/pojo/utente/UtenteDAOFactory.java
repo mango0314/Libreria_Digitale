@@ -8,7 +8,7 @@ public class UtenteDAOFactory {
   private UtenteDAOFactory(){
   }
   
-  public static synchronized UtenteDAO getDAO() { // centralizzo qui la scelta dell'operazione e basterà cambiare solo questa
+  public static synchronized UtenteDAO getDAO() { 
     if ( dao == null ) {
     	dao = new UtenteDAOImpl();
     }

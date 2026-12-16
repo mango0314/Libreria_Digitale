@@ -40,7 +40,6 @@ public class EliminaLibro extends ActionSupport implements UserAware {
             return ERROR;
         }
 
-        // Controllo di sicurezza e integrità dei dati
         if (LibroDAOFactory.getDAO().hasPrestitoInCorso(idLibro)) {
             addActionError("Non è possibile eliminare un libro con un prestito attivo o in elaborazione.");
             return ERROR;

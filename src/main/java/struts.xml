@@ -7,7 +7,7 @@
 	<constant name="struts.devMode" value="true" />
 
 	<constant name="struts.parameters.requireAnnotations"
-		value="false" /> <!-- non devo per forza annotare i settere ogni volta -->
+		value="false" /> 
 
 
 	<constant name="struts.allowlist.classes"
@@ -15,9 +15,9 @@
 
 
 	<constant name="struts.allowlist.packageNames"
-		value="it.unirc.pwm" /> <!-- concedo il passaggio di paramtri con javabeans -->
+		value="it.unirc.pwm" />
 
-	<!-- posso dividere le varie action per package, quindi raggupparle -->
+	
 	<package name="default" extends="struts-default" namespace="/">
 
 		<action name="">
@@ -92,14 +92,12 @@
 
 
 		<interceptors>
-			<!-- definizione di un nuovo interceptor -->
 			<interceptor name="authenticationInterceptor"
 				class="it.unirc.pwm.biblioteca.util.AuthenticationInterceptor" />
 
 			<interceptor name="store"
 				class="org.apache.struts2.interceptor.MessageStoreInterceptor" />
 
-			<!-- definizione di un nuovo stack di interceptor -->
 			<interceptor-stack name="privatoStack">
 				<interceptor-ref name="authenticationInterceptor" />
 				<interceptor-ref name="defaultStack" />
@@ -108,7 +106,7 @@
 				</interceptor-ref>
 			</interceptor-stack>
 		</interceptors>
-		<default-interceptor-ref name="privatoStack" /> <!-- sto dicendo che per questo package di defult devi usare il secureStack -->
+		<default-interceptor-ref name="privatoStack" /> 
 
 
 

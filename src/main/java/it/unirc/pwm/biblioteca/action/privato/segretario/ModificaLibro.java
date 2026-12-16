@@ -1,8 +1,7 @@
 package it.unirc.pwm.biblioteca.action.privato.segretario;
 
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+
 import org.apache.struts2.ActionSupport;
 
 import it.unirc.pwm.biblioteca.pojo.categoria.Categoria;
@@ -17,7 +16,6 @@ import it.unirc.pwm.biblioteca.util.UserAware;
 public class ModificaLibro extends ActionSupport implements UserAware {
 
 	private static final long serialVersionUID = 1L;
-	private static final Logger LOGGER = LogManager.getLogger(GestioneLibri.class);
 
 
 	private Utente utente;
@@ -61,12 +59,10 @@ public class ModificaLibro extends ActionSupport implements UserAware {
 			libro.setDescrizione(descrizione.trim());
 		}
 
-		// Disponibilità: modifica solo se è stata inviata
 		if (disponibilita != null) {
 			libro.setDisponibilita(disponibilita);
 		}
 
-		// Categoria: modifica solo se è stata selezionata
 
 		Categoria categoria = CategoriaDAOFactory.getDAO().getCategoriaById(idCategoria);
 

@@ -15,8 +15,8 @@ import it.unirc.pwm.biblioteca.pojo.utente.UtenteDAOImpl;
 import it.unirc.pwm.biblioteca.util.HibernateUtil;
 
 public class RecensioneDAOImpl implements RecensioneDAO {
-	 private static final Logger DAO_LOGGER =
-	            LogManager.getLogger(UtenteDAOImpl.class);
+	 private static final Logger LOGGER =
+	            LogManager.getLogger(RecensioneDAOImpl.class);
 	    
 
     protected RecensioneDAOImpl() {}

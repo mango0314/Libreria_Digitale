@@ -7,13 +7,11 @@ import org.apache.logging.log4j.Logger;
 import org.apache.struts2.ActionSupport;
 
 import it.unirc.pwm.biblioteca.pojo.categoria.Categoria;
-import it.unirc.pwm.biblioteca.pojo.categoria.CategoriaDAO;
 import it.unirc.pwm.biblioteca.pojo.categoria.CategoriaDAOFactory;
 import it.unirc.pwm.biblioteca.pojo.libro.Libro;
 import it.unirc.pwm.biblioteca.pojo.libro.LibroDAO;
 import it.unirc.pwm.biblioteca.pojo.libro.LibroDAOFactory;
 import it.unirc.pwm.biblioteca.pojo.lingua.Lingua;
-import it.unirc.pwm.biblioteca.pojo.lingua.LinguaDAO;
 import it.unirc.pwm.biblioteca.pojo.lingua.LinguaDAOFactory;
 
 public class Catalogo extends ActionSupport {
@@ -21,13 +19,11 @@ public class Catalogo extends ActionSupport {
     private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = LogManager.getLogger(Catalogo.class);
 
-    // Input (tutti facoltativi)
     private String titolo;
     private String nomeAutore;
     private Integer idCategoria;
     private Integer idLingua;
 
-    // Output
     private List<Libro> libri;
     private List<Categoria> categorie;
     private List<Lingua> lingue;
@@ -68,7 +64,6 @@ public class Catalogo extends ActionSupport {
         return lingue;
     }
 
-    // Usato dalla JSP per Reset e messaggio "nessun risultato"
     public boolean isRicercaAttiva() {
         return (titolo != null && !titolo.isBlank())
             || (nomeAutore != null && !nomeAutore.isBlank())

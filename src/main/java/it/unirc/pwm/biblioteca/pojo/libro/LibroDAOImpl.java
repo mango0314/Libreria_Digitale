@@ -304,52 +304,7 @@ public class LibroDAOImpl implements LibroDAO {
 	    }
 	}
 
-	// Ricerca unificata con filtro categoria opzionale
-	public List<Libro> getBySearchWithFilter(String searchTerm, String nomeCategoria) {
-		if ((searchTerm == null || searchTerm.trim().isEmpty())
-				&& (nomeCategoria == null || nomeCategoria.trim().isEmpty())) {
-			return getLibri();
-		}
-
-		Session session = HibernateUtil.getSessionFactory().openSession();
-		Transaction transaction = null;
-		List<Libro> res = new ArrayList<>();
-		try {
-			transaction = session.beginTransaction();
-
-			StringBuilder hql = new StringBuilder(
-					"select distinct l from Libro l "
-							+ "left join l.autori a where 1=1");
-
-			if (searchTerm != null && !searchTerm.trim().isEmpty()) {
-				hql.append(" and (lower(l.titolo) like :s or lower(l.descrizione) like :s "
-						+ "or lower(a.nome) like :s or lower(a.cognome) like :s)");
-			}
-			if (nomeCategoria != null && !nomeCategoria.trim().isEmpty()) {
-				hql.append(" and lower(l.categoria.nome) = :cat");
-			}
-			hql.append(" order by l.titolo");
-
-			var query = session.createQuery(hql.toString(), Libro.class);
-
-			if (searchTerm != null && !searchTerm.trim().isEmpty()) {
-				query.setParameter("s", "%" + searchTerm.trim().toLowerCase() + "%");
-			}
-			if (nomeCategoria != null && !nomeCategoria.trim().isEmpty()) {
-				query.setParameter("cat", nomeCategoria.trim().toLowerCase());
-			}
-
-			res = query.list();
-
-			transaction.commit();
-		} catch (HibernateException e) {
-			if (transaction != null) transaction.rollback();
-			e.printStackTrace();
-		} finally {
-			session.close();
-		}
-		return res;
-	}
+	
 
 	public boolean salvaLibro(Libro libro) {
 		Session session = HibernateUtil.getSessionFactory().openSession();
@@ -441,7 +396,6 @@ public class LibroDAOImpl implements LibroDAO {
 	            libro.getAutores().add(nuovoAutore);
 	        }
 
-	        // Salvataggio libro e relazioni
 	        session.persist(libro);
 
 	        transaction.commit();

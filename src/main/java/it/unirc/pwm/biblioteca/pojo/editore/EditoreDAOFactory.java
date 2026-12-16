@@ -8,7 +8,7 @@ public class EditoreDAOFactory {
   private EditoreDAOFactory(){
   }
   
-  public static synchronized EditoreDAO getDAO() { // centralizzo qui la scelta dell'operazione e basterà cambiare solo questa
+  public static synchronized EditoreDAO getDAO() {
     if ( dao == null ) {
     	dao = new EditoreDAOImpl();
     }
