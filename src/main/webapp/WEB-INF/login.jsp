@@ -40,19 +40,15 @@
 
 <body id="page-top">
 
-	<!-- Navigation -->
 	<%@ include file="frame_navigation.jsp"%>
 
-	<!-- Accesso -->
 	<section class="page-section" id="accedi" style="margin-top: 120px;">
 		<div class="container">
 
-			<!-- Accesso: intestazione -->
 			<h2
 				class="page-section-heading text-center text-uppercase text-secondary mb-0">
 				Accedi</h2>
 
-			<!-- Icon Divider -->
 			<div class="divider-custom">
 				<div class="divider-custom-line"></div>
 				<div class="divider-custom-icon">
@@ -61,7 +57,6 @@
 				<div class="divider-custom-line"></div>
 			</div>
 
-			<!-- Messaggi di errore Struts -->
 			<div class="row justify-content-center">
 				<div class="col-lg-8 col-xl-7">
 					<s:actionerror cssClass="alert alert-danger" />
@@ -88,34 +83,29 @@
 				</div>
 			</s:if>
 
-			<!-- Accesso: form -->
 			<div class="row justify-content-center">
 				<div class="col-lg-8 col-xl-7">
 
 					<s:form action="Login" method="post" theme="simple">
 
-						<!-- Email -->
 						<div class="form-floating mb-3">
 							<s:textfield name="email" id="email" cssClass="form-control"
 								placeholder="name@example.com" type="email" required="required" />
 							<label for="email">Email</label>
 						</div>
 
-						<!-- Password -->
 						<div class="form-floating mb-3">
 							<s:password name="password" id="password" cssClass="form-control"
 								placeholder="Password" required="required" />
 							<label for="password">Password</label>
 						</div>
 
-						<!-- Pulsante di invio -->
 						<div class="text-center">
 							<s:submit value="Accedi" cssClass="btn btn-primary btn-xl" />
 						</div>
 
 					</s:form>
 
-					<!-- Link alla registrazione -->
 					<div class="text-center mt-3">
 						<p class="mb-0">
 							Non hai ancora un account?

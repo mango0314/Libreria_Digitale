@@ -36,9 +36,7 @@
 </head>
 
 <body id="page-top">
-	<!-- Navigation-->
 	<%@ include file="frame_navigation.jsp"%>
-	<!-- Masthead-->
 	<header class="masthead bg-primary text-white text-center">
 		<div class="container d-flex align-items-center flex-column">
 			<!-- Masthead logo Image-->

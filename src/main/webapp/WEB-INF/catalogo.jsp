@@ -81,21 +81,17 @@
 		</div>
 	</header>
 
-	<!-- Catalogo -->
 	<section class="page-section" id="catalogo">
 		<div class="container">
 
-			<!-- Messaggi di errore dell'action -->
 			<s:if test="hasActionErrors()">
 				<div class="alert alert-danger" role="alert">
 					<s:actionerror />
 				</div>
 			</s:if>
 
-			<!-- Errori di conversione o validazione -->
 			<s:fielderror />
 
-			<!-- Ricerca per titolo -->
 			<s:form action="Catalogo" namespace="/" method="get" theme="simple"
 				cssClass="mb-4">
 
@@ -121,7 +117,6 @@
 				</div>
 			</s:form>
 
-			<!-- Pulsante ricerca avanzata -->
 			<div class="mb-4 text-center">
 
 				<button type="button" class="btn btn-info" data-bs-toggle="modal"
@@ -133,7 +128,6 @@
 
 			</div>
 
-			<!-- Elenco libri: controllo con isEmpty -->
 			<s:if test="libri != null && !libri.isEmpty()">
 
 				<div class="row" id="catalogo-libri">
@@ -144,12 +138,10 @@
 							<div class="card h-100 shadow-sm">
 								<div class="card-body d-flex flex-column">
 
-									<!-- Titolo -->
 									<h5 class="card-title">
 										<s:property value="#libro.titolo" />
 									</h5>
 
-									<!-- Autori -->
 									<div class="mb-2 pb-2 border-bottom">
 
 										<s:if
@@ -189,7 +181,6 @@
 
 									</div>
 
-									<!-- Categoria ed editore -->
 									<div class="mb-2 pb-2 border-bottom">
 
 										<small class="text-muted"> <i class="fas fa-tag"></i>
@@ -211,7 +202,6 @@
 
 									</div>
 
-									<!-- Descrizione -->
 									<p class="card-text" style="overflow-wrap: anywhere;">
 
 										<s:property value="#libro.descrizione"
@@ -219,7 +209,6 @@
 
 									</p>
 
-									<!-- Numero pagine -->
 									<s:if test="#libro.numeroPagine != null">
 
 										<div>
@@ -231,7 +220,6 @@
 
 									</s:if>
 
-									<!-- Lingua -->
 									<div>
 										<small class="text-muted"> <i class="fas fa-globe"></i>
 
@@ -240,7 +228,6 @@
 										</small>
 									</div>
 
-									<!-- Disponibilità e prestito -->
 									<div
 										class="mt-3 d-flex justify-content-between align-items-center gap-2">
 
@@ -267,7 +254,6 @@
 
 
 												<button type="button" class="btn btn-sm btn-primary">
-													<!-- onclick="alert('Accedi per prendere in prestito questo libro')" -->
 
 													<i class="fas fa-bookmark"></i> Prendi in prestito
 
@@ -285,7 +271,6 @@
 
 									</div>
 
-									<!-- Pulsante recensioni -->
 									<div class="mt-auto">
 										<div class="mt-3 pt-3 border-top">
 
@@ -342,7 +327,6 @@
 		</div>
 	</section>
 
-	<!-- Modal recensioni: uno per ogni libro con recensioni -->
 	<s:iterator value="libri" var="libro">
 
 		<s:if
@@ -356,7 +340,6 @@
 				<div class="modal-dialog modal-lg modal-dialog-scrollable">
 					<div class="modal-content">
 
-						<!-- Intestazione -->
 						<div class="modal-header">
 
 							<h5 class="modal-title"
@@ -372,7 +355,6 @@
 
 						</div>
 
-						<!-- Corpo scorrevole -->
 						<div class="modal-body">
 
 							<s:iterator value="#libro.recensiones" var="rec">
@@ -380,7 +362,6 @@
 								<article class="border rounded p-2 mb-2 bg-light">
 									<div class="row g-2 align-items-start">
 
-										<!-- Sinistra: nome, voto e data -->
 										<div class="col-sm-4 text-start">
 
 											<h6 class="mb-1">
@@ -406,7 +387,6 @@
 
 										</div>
 
-										<!-- Destra: commento -->
 										<div class="col-sm-8 text-start">
 
 											<s:if test="#rec.testo != null && !#rec.testo.isEmpty()">
@@ -430,7 +410,6 @@
 
 						</div>
 
-						<!-- Chiusura -->
 						<div class="modal-footer">
 
 							<button type="button" class="btn btn-secondary"
@@ -447,7 +426,6 @@
 
 	</s:iterator>
 
-	<!-- Modal ricerca avanzata -->
 	<div class="modal fade" id="ricercaAvanzataModal" tabindex="-1"
 		aria-labelledby="ricercaAvanzataLabel" aria-hidden="true">
 
@@ -515,7 +493,6 @@
 
 	</div>
 
-	<!-- Modal biografia autore -->
 	<div class="modal fade" id="bioAutoreModal" tabindex="-1"
 		aria-labelledby="bioAutoreLabel" aria-hidden="true">
 

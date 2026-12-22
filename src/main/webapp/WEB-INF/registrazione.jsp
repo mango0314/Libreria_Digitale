@@ -38,11 +38,9 @@
 <link href="css/styles.css" rel="stylesheet" />
 </head>
 <body id="page-top">
-	<!-- Navigation-->
 	<%@ include file="/WEB-INF/frame_navigation.jsp"%>
 
 	<s:i18n name="it.unirc.pwm.biblioteca.action.Registrazione">
-		<!-- Masthead-->
 		<header class="masthead bg-primary text-white text-center"
 			style="margin-top: 80px; padding-top: 40px; padding-bottom: 40px;">
 			<div class="container">
@@ -62,7 +60,6 @@
 			</div>
 		</header>
 
-		<!-- Registrazione Section-->
 		<section class="page-section" id="registrazione">
 			<div class="container">
 				<div class="row justify-content-center">
@@ -70,7 +67,6 @@
 						<div class="card shadow-lg">
 							<div class="card-body p-5">
 
-								<!-- Selettore lingua IT / EN -->
 								<div class="d-flex justify-content-end gap-2 mb-3">
 									<s:url var="urlIt" action="ShowRegistrazione">
 										<s:param name="request_locale">it</s:param>
@@ -82,7 +78,6 @@
 									<a href="${urlEn}" class="btn btn-sm btn-outline-secondary">EN</a>
 								</div>
 
-								<!-- Messaggi di errore -->
 								<s:if test="hasActionErrors()">
 									<div class="alert alert-danger alert-dismissible fade show"
 										role="alert">
@@ -101,7 +96,6 @@
 									</div>
 								</s:if>
 
-								<!-- Messaggio di successo -->
 								<s:if test="hasActionMessages()">
 									<div class="alert alert-success alert-dismissible fade show"
 										role="alert">
@@ -112,7 +106,6 @@
 									</div>
 								</s:if>
 
-								<!-- Form di registrazione -->
 								<s:form action="Registrazione" method="post" theme="simple">
 									<div class="mb-3">
 										<label for="nome" class="form-label"> <s:text

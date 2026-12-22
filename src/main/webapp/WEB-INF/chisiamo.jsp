@@ -33,7 +33,6 @@
 <link href="css/styles.css" rel="stylesheet" />
 </head>
 <body id="page-top">
-	<!-- Navigation-->
 	<%@ include file="/WEB-INF/frame_navigation.jsp"%>
 
 

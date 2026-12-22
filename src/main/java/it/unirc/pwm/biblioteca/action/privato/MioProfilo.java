@@ -13,9 +13,6 @@ public class MioProfilo extends ActionSupport implements UserAware {
 
     @Override
     public String execute() {
-        if (utente == null) {
-            return LOGIN;
-        }
         return SUCCESS;
     }
 

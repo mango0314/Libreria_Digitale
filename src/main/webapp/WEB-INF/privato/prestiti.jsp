@@ -82,23 +82,19 @@
 		</div>
 	</header>
 
-	<!-- Catalogo -->
 	<section class="page-section" id="prestiti">
 		<div class="container">
 
-			<!-- Messaggi di errore dell'action -->
 			<s:if test="hasActionErrors()">
 				<div class="alert alert-danger" role="alert">
 					<s:actionerror />
 				</div>
 			</s:if>
 
-			<!-- Errori di conversione o validazione -->
 			<s:fielderror />
 
 
 
-			<!-- Elenco libri: controllo con isEmpty -->
 			<s:if test="prestiti != null && !prestiti.isEmpty()">
 				<div class="row justify-content-center">
 					<s:iterator value="prestiti" var="prestito">
@@ -196,7 +192,6 @@
 
 
 
-	<!-- Modal biografia autore -->
 	<div class="modal fade" id="bioAutoreModal" tabindex="-1"
 		aria-labelledby="bioAutoreLabel" aria-hidden="true">
 
@@ -240,10 +235,8 @@
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 
-	<!-- JavaScript del tema -->
 	<script src="${pageContext.request.contextPath}/js/scripts.js"></script>
 
-	<!-- Apertura modal biografia autore -->
 	<script>
 		function mostraDettagliAutore(el) {
 			const nome = el.getAttribute('data-nome') || '';

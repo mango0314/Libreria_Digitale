@@ -82,28 +82,23 @@
 		</div>
 	</header>
 
-	<!-- Catalogo -->
 	<section class="page-section" id="catalogo">
 		<div class="container">
 
-			<!-- Messaggi di errore dell'action -->
 			<s:if test="hasActionErrors()">
 				<div class="alert alert-danger" role="alert">
 					<s:actionerror />
 				</div>
 			</s:if>
 
-			<!-- Messaggi di successo -->
 			<s:if test="hasActionMessages()">
 				<div class="alert alert-success" role="alert">
 					<s:actionmessage />
 				</div>
 			</s:if>
 
-			<!-- Errori di conversione o validazione -->
 			<s:fielderror />
 
-			<!-- Ricerca per titolo -->
 			<s:form action="Catalogo" namespace="/privato" method="get"
 				theme="simple" cssClass="mb-4">
 
@@ -129,7 +124,6 @@
 				</div>
 			</s:form>
 
-			<!-- Pulsante ricerca avanzata -->
 			<div class="mb-4 text-center">
 
 				<button type="button" class="btn btn-info" data-bs-toggle="modal"
@@ -141,7 +135,6 @@
 
 			</div>
 
-			<!-- Elenco libri: controllo con isEmpty -->
 			<s:if test="libri != null && !libri.isEmpty()">
 
 				<div class="row" id="catalogo-libri">
@@ -152,12 +145,10 @@
 							<div class="card h-100 shadow-sm">
 								<div class="card-body d-flex flex-column">
 
-									<!-- Titolo -->
 									<h5 class="card-title">
 										<s:property value="#libro.titolo" />
 									</h5>
 
-									<!-- Autori -->
 									<div class="mb-2 pb-2 border-bottom">
 
 										<s:if
@@ -197,7 +188,6 @@
 
 									</div>
 
-									<!-- Categoria ed editore -->
 									<div class="mb-2 pb-2 border-bottom">
 
 										<small class="text-muted"> <i class="fas fa-tag"></i>
@@ -219,7 +209,6 @@
 
 									</div>
 
-									<!-- Descrizione -->
 									<p class="card-text" style="overflow-wrap: anywhere;">
 
 										<s:property value="#libro.descrizione"
@@ -227,7 +216,6 @@
 
 									</p>
 
-									<!-- Numero pagine -->
 									<s:if test="#libro.numeroPagine != null">
 
 										<div>
@@ -239,7 +227,6 @@
 
 									</s:if>
 
-									<!-- Lingua -->
 									<div>
 										<small class="text-muted"> <i class="fas fa-globe"></i>
 
@@ -248,7 +235,6 @@
 										</small>
 									</div>
 
-									<!-- Disponibilità e prestito -->
 									<div
 										class="mt-3 d-flex justify-content-between align-items-center gap-2">
 
@@ -275,7 +261,6 @@
 											<span class="badge bg-danger"> Non disponibile </span>
 										</s:else>
 
-										<!-- Pulsante per aprire la modal di inserimento recensione -->
 										<button type="button" class="btn btn-sm btn-primary"
 											data-bs-toggle="modal"
 											data-bs-target="#recensioneModal-<s:property value='#libro.id'/>">
@@ -284,7 +269,6 @@
 
 									</div>
 
-									<!-- Pulsante recensioni -->
 									<div class="mt-auto">
 										<div class="mt-3 pt-3 border-top">
 
@@ -341,7 +325,6 @@
 		</div>
 	</section>
 
-	<!-- Modal inserimento recensione: una per ogni libro -->
 	<s:iterator value="libri" var="libro">
 
 		<div class="modal fade"
@@ -352,7 +335,6 @@
 			<div class="modal-dialog modal-dialog-centered">
 				<div class="modal-content">
 
-					<!-- Intestazione -->
 					<div class="modal-header">
 
 						<h5 class="modal-title"
@@ -365,7 +347,6 @@
 
 					</div>
 
-					<!-- Form di inserimento recensione -->
 					<s:form action="AggiungiRecensione" namespace="/privato"
 						method="post" theme="simple">
 
@@ -378,7 +359,6 @@
 								</strong>
 							</p>
 
-							<!-- Stelle -->
 							<div class="mb-3">
 								<label class="form-label d-block"> <strong>Voto</strong>
 								</label>
@@ -431,7 +411,6 @@
 								</div>
 							</div>
 
-							<!-- Testo -->
 							<div class="mb-3">
 								<label for="testoRecensione-<s:property value='#libro.id'/>"
 									class="form-label"> <strong>Recensione</strong>
@@ -445,7 +424,6 @@
 
 						</div>
 
-						<!-- Footer -->
 						<div class="modal-footer">
 							<button type="button" class="btn btn-secondary"
 								data-bs-dismiss="modal">Annulla</button>
@@ -463,7 +441,6 @@
 
 	</s:iterator>
 
-	<!-- Modal recensioni: uno per ogni libro con recensioni -->
 	<s:iterator value="libri" var="libro">
 
 		<s:if
@@ -477,7 +454,6 @@
 				<div class="modal-dialog modal-lg modal-dialog-scrollable">
 					<div class="modal-content">
 
-						<!-- Intestazione -->
 						<div class="modal-header">
 
 							<h5 class="modal-title"
@@ -493,7 +469,6 @@
 
 						</div>
 
-						<!-- Corpo scorrevole -->
 						<div class="modal-body">
 
 							<s:iterator value="#libro.recensiones" var="rec">
@@ -501,7 +476,6 @@
 								<article class="border rounded p-2 mb-2 bg-light">
 									<div class="row g-2 align-items-start">
 
-										<!-- Sinistra: nome, voto e data -->
 										<div class="col-sm-4 text-start">
 
 											<h6 class="mb-1">
@@ -527,7 +501,6 @@
 
 										</div>
 
-										<!-- Destra: commento -->
 										<div class="col-sm-8 text-start">
 
 											<s:if test="#rec.testo != null && !#rec.testo.isEmpty()">
@@ -551,7 +524,6 @@
 
 						</div>
 
-						<!-- Chiusura -->
 						<div class="modal-footer">
 
 							<button type="button" class="btn btn-secondary"
@@ -568,7 +540,6 @@
 
 	</s:iterator>
 
-	<!-- Modal ricerca avanzata -->
 	<div class="modal fade" id="ricercaAvanzataModal" tabindex="-1"
 		aria-labelledby="ricercaAvanzataLabel" aria-hidden="true">
 
@@ -636,7 +607,6 @@
 
 	</div>
 
-	<!-- Modal biografia autore -->
 	<div class="modal fade" id="bioAutoreModal" tabindex="-1"
 		aria-labelledby="bioAutoreLabel" aria-hidden="true">
 
@@ -680,10 +650,8 @@
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 
-	<!-- JavaScript del tema -->
 	<script src="${pageContext.request.contextPath}/js/scripts.js"></script>
 
-	<!-- Apertura modal biografia autore -->
 	<script>
 		function mostraDettagliAutore(el) {
 			const nome = el.getAttribute('data-nome') || '';

@@ -79,7 +79,6 @@
 		</div>
 	</header>
 
-	<!-- Menu Utente -->
 	<s:if test="utente.segretario">
 
 		<section class="page-section">
