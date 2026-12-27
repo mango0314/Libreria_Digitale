@@ -31,7 +31,7 @@ Il progetto nasce come web app in **Java + JDBC con pattern MVC/DAO** ed è stat
 ## 📱 Client mobile
 
 L'app Android che consuma i dati della biblioteca è in un repository separato:
-👉 **[Biblioteca Digitale – Android](https://github.com/<tuo-utente>/<repo-android>)**
+👉 **[Biblioteca Digitale – Android](https://github.com/mango0314/Progetto_PWM_Android)**
 
 Il client comunica con il backend tramite richieste HTTP asincrone e risposte in formato JSON.
 
