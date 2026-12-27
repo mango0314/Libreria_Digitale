@@ -1,4 +1,7 @@
 # --- Compilati e build ---
+.classpath
+.project
+.settings/
 bin/
 target/
 build/
