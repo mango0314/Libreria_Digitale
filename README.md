@@ -10,8 +10,8 @@ Il progetto nasce come web app in **Java + JDBC con pattern MVC/DAO** ed è stat
 |---|---|
 | Linguaggio | Java |
 | IDE | Eclipse |
-| Web framework | Struts 2 (migrazione in corso) |
-| Persistenza | Hibernate ORM (migrazione in corso) |
+| Web framework | Struts 2 |
+| Persistenza | Hibernate ORM  |
 | Database | MySQL 8.x (InnoDB, utf8mb4) |
 | Pattern | MVC, DAO, Singleton, Factory |
 | Server | Apache Tomcat (TODO: versione) |
@@ -20,7 +20,7 @@ Il progetto nasce come web app in **Java + JDBC con pattern MVC/DAO** ed è stat
 
 ## ✨ Funzionalità
 
-- Autenticazione utenti con ruolo **segretario** / utente
+- Autenticazione utenti con ruolo **segretario** / utente , gestita tramite Interceptor dedicato
 - Catalogo libri con ricerca per titolo, autore, categoria, lingua ed editore
 - Scheda libro: descrizione, ISBN, pagine, data di pubblicazione, disponibilità
 - Gestione **prestiti** (data inizio, scadenza, restituzione, stato)
