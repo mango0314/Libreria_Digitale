@@ -38,9 +38,10 @@ Il client comunica con il backend tramite richieste HTTP asincrone e risposte in
 ## 🎓 Competenze acquisite
 
 - Progettazione di un database relazionale normalizzato e *ORM-friendly*
+- Interrogazione del DB sfruttando HQL, per query meno verbose e che riducono le join esplicite
 - Mapping oggetto-relazionale con Hibernate (relazioni 1-N, N-M, chiavi composte)
 - Sviluppo web MVC con Struts 2 (action, interceptor, validazione, login)
-- Applicazione del pattern DAO e separazione delle responsabilità
+- Applicazione del pattern DAO, Factory e separazione delle responsabilità
 - Refactoring di un'applicazione esistente verso framework enterprise
 - Gestione di sessioni e ruoli utente
 
