@@ -51,7 +51,7 @@ Il client comunica con il backend tramite richieste HTTP asincrone e risposte in
 
 ## 👤 Autori
 
-**Andrea Marengo** – Ingegneria informatica e dei sistemi per le telecomunicazioni, Università Mediterranea di Reggio Calabria
-**Marco Serranò** – Ingegneria informatica e dei sistemi per le telecomunicazioni, Università Mediterranea di Reggio Calabria
+- **Andrea Marengo** – Ingegneria informatica e dei sistemi per le telecomunicazioni, Università Mediterranea di Reggio Calabria
+- **Marco Serranò** – Ingegneria informatica e dei sistemi per le telecomunicazioni, Università Mediterranea di Reggio Calabria
 
 
